@@ -7,7 +7,7 @@ summary: What to do before writing code for a new project. Use when starting any
 
 ## Before you start
 1. **Plan first.** Write down what the project is for, who will use it, and what it needs to do.
-2. **Clear up what isn't clear.** An AI should ask me about anything it would have to guess, and give its own suggestion each time, so I can just say yes. It should look up facts itself, and leave the decisions to me.
+2. **Clear up what isn't clear.** An AI should follow [[ask-me-before-building|ask me before building]], and wait for my OK before it starts.
 3. **Choose what to build first.** Start with the few things it can't work without. The rest can wait.
 4. **Pick the tools the project needs.** Choose them after the plan, not before.
 5. **Set up version control.** It keeps a history of every change you save, so you can go back if something breaks.
