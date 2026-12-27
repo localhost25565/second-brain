@@ -1,4 +1,4 @@
-// Reads the vault and serves the graph page. Run from the main folder: bun ui/server.ts
+// Reads the vault and serves the graph page. Run from the main folder: bun start
 import { Glob } from "bun";
 import { basename, join } from "node:path";
 

@@ -5,6 +5,7 @@ My notes and learnings as plain markdown files. I can read them, and so can any 
 ```
 README.md     this file, for me
 AGENTS.md     how an AI should use and add notes
+package.json  the start command for the viewer
 ui/           the graph viewer
 vault/        the notes
   index.md    one line per note
@@ -17,7 +18,7 @@ vault/        the notes
 Install [Bun](https://bun.sh), then run this from the main folder:
 
 ```
-bun ui/server.ts
+bun start
 ```
 
 Open http://localhost:4321. Click a dot to read the note. Refresh the page after changing a note.
