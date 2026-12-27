@@ -3,6 +3,7 @@ import { Glob } from "bun";
 import { basename, join, resolve, sep } from "node:path";
 
 const vault = join(import.meta.dir, "..", "vault");
+const notesFolder = join(vault, "notes");
 const linkPattern = /\[\[([^\]|#]+)[^\]]*\]\](?::[ \t]*(.+))?/g;
 
 function parse(path: string, text: string) {
@@ -26,7 +27,7 @@ function parse(path: string, text: string) {
 
   return {
     id,
-    path,
+    path: `notes/${path}`, // from the vault, so image links resolve
     topic: path.includes("/") ? path.split("/")[0] : "other",
     subfolders: path.split("/").slice(1, -1), // folders between the topic and the note
     title: info.title || id,
@@ -41,10 +42,10 @@ function parse(path: string, text: string) {
 
 async function readNotes() {
   const notes = [];
-  for await (const found of new Glob("**/*.md").scan(vault)) {
+  for await (const found of new Glob("**/*.md").scan(notesFolder)) {
     const path = found.replaceAll("\\", "/");
     if (basename(path) === "index.md") continue;
-    notes.push(parse(path, await Bun.file(join(vault, path)).text()));
+    notes.push(parse(path, await Bun.file(join(notesFolder, path)).text()));
   }
   return notes.sort((a, b) => a.id.localeCompare(b.id));
 }

@@ -119,7 +119,7 @@ function show() {
   const note = byId.get(decodeURIComponent(location.hash.slice(1)))
   for (const n of notes) n.el.classList.toggle("open", n === note)
   for (const e of edges) e.el.classList.toggle("on", e.a === note || e.b === note)
-  if (!note) { $("panel").innerHTML = notes.length ? "<p>Click a note to read it.</p>" : "<p>No notes yet. Add a markdown file to the vault folder.</p>"; return }
+  if (!note) { $("panel").innerHTML = notes.length ? "<p>Click a note to read it.</p>" : "<p>No notes yet. Add a markdown file to vault/notes.</p>"; return }
   const row = (id, why) => `<div class="link"><span class="dot" style="background:${color[byId.get(id)?.topic] ?? "#666"}"></span>${noteLink(id)}<small>${inline(why)}</small></div>`
   const back = notes.flatMap((n) => n.links.filter((l) => l.to === note.id).map((l) => row(n.id, l.why)))
   openNote = note

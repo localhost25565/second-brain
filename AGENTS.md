@@ -12,8 +12,8 @@ This folder holds the owner's notes. Treat them as how the owner likes things do
 ## Saving a note
 
 1. Check the index first. If a note on the same idea exists, update it instead.
-2. Put the file in the topic folder that fits, or `vault/sandbox/` if unsure. Make a new topic folder only when nothing fits.
-   - A topic can have subfolders, like `vault/topic/subtopic/note.md`. Use one when several notes in a topic belong together, or when the owner asks. One level of subfolders is usually enough.
+2. Put the file in the topic folder in `vault/notes/` that fits, or `vault/notes/sandbox/` if unsure. Make a new topic folder only when nothing fits.
+   - A topic can have subfolders, like `vault/notes/topic/subtopic/note.md`. Use one when several notes in a topic belong together, or when the owner asks. One level of subfolders is usually enough.
 3. Keep it to one idea, in short, plain words.
 4. Add its line to `vault/index.md`, under its topic. For a subfolder, put a `### subtopic` header under the topic.
 
@@ -59,13 +59,13 @@ The owner should understand a note in one quick read.
 - **Length:** only the sections the note needs. For a basic topic, what it is, an example and why it matters are usually enough. For a how-to, keep only the main steps and put advanced options in one short "extras" line. When you simplify a note, use easier words before you remove information.
 - **Language:** don't tie a general topic to one programming language.
 
-`vault/programming/variables.md` is a good example to copy.
+`vault/notes/programming/variables.md` is a good example to copy.
 
 ## Images and diagrams
 
 - Add one only when it explains something better than words.
 - For a flow, a structure or a simple chart, write a Mermaid diagram in a ` ```mermaid ` code block. It is text, so any AI can read it too.
-- Put image files in `vault/images/` and link them from the note: `![What the image shows](../images/file-name.png)`. From a subfolder, use `../../images/`. Describe the image well, because some AIs only see that text.
+- Put image files in `vault/assets/` and link them from the note: `![What the image shows](../../assets/file-name.png)`. From a subfolder, use `../../../assets/`. Describe the image well, because some AIs only see that text.
 
 ## Links
 
