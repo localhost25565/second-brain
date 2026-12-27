@@ -2,10 +2,10 @@
 title: Variables
 tags: [basics]
 last-edited: 2026-12-27
-summary: What a variable is and why it matters, explained with labeled boxes. Use when learning, teaching or naming variables in any language.
+summary: What a variable is and why it matters.
 ---
 
-## The idea
+## What is a variable?
 A variable is a box with a label on it. The label is the name, and what's inside is the value.
 
 Say you have two boxes, one for toys and one for food:

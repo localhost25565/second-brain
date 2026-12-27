@@ -23,10 +23,10 @@ Use this format:
 title: Short, clear title
 tags: [first-tag, second-tag]
 last-edited: 2026-12-27
-summary: What it says, and when it is useful. One line.
+summary: What the note is about, in one short sentence.
 ---
 
-## The idea
+## What is it?
 
 ## Connected to
 - [[other-note]]: why the two are connected
@@ -34,8 +34,20 @@ summary: What it says, and when it is useful. One line.
 
 - Name the file in lowercase with dashes, like `game-debug-controls.md`. Every file name must be unique across the vault.
 - `last-edited` is the day the note was last changed. Set it to today whenever you change a note. If it is over a year old, check that tools and versions the note mentions are still current.
-- Sections other than "Connected to" are up to you. Use what the idea needs.
 - Don't invent the owner's experiences or opinions.
+
+## Keep notes simple
+
+The owner should understand a note in one quick read.
+
+- **Summary:** one short sentence, like "What a variable is and why it matters." Don't describe how the note explains it. Add "Use when..." only to a how-to note that an AI should follow during a task.
+- **Headers:** say exactly what the section holds, like "What is a variable?" or "Why it's important". Avoid vague ones like "The idea" or "Overview".
+- **Words:** short sentences and everyday words. Explain a technical term the first time it appears.
+- **Example:** give one small, familiar example. A comparison to real life helps, like a variable being a labeled box.
+- **Length:** only the sections the note needs. For a basic topic, what it is, an example and why it matters are usually enough.
+- **Language:** don't tie a general topic to one programming language.
+
+`vault/programming/variables.md` is a good example to copy.
 
 ## Images and diagrams
 
