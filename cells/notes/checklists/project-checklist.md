@@ -9,7 +9,7 @@ summary: What to do before writing code for a new project. Use when starting any
 1. **Plan first.** Write down what the project is for, who will use it, and what it needs to do.
 2. **Choose what to build first.** Start with the few things it can't work without. The rest can wait.
 3. **Pick the tools the project needs.** Choose them after the plan, not before.
-4. **Set up Git,** so every change is saved and you can go back.
+4. **Set up version control.** It keeps a history of every change you save, so you can go back if something breaks.
 5. **Add a simple README.** Only say what the project is and how to run it. It's not the documentation. If you need to explain more, put it in a separate file or a wiki, and link to it from the README.
 
 ## Connected to
