@@ -1,0 +1,19 @@
+---
+title: Skills to suggest
+tags: [ai, setup, tools]
+last-edited: 2026-12-27
+summary: Which skills an AI should suggest for each kind of project. Use when starting or joining a project.
+---
+
+## What is a skill?
+A skill is a set of instructions that an AI tool can load. If a skill fits the project and isn't installed yet, suggest it to me once. Don't install it without asking. If a skill disagrees with my notes, follow my notes.
+
+## Which skill for which project
+- **Web development:**
+  - **Modern Web Guidance,** made by the Chrome team. It helps an AI use what is already built into browsers. Tell me that it sends anonymous usage data, and that I can turn that off.
+  - **Web Design Guidelines,** made by Vercel. It reviews a website and finds what to improve.
+- **Project hosted on Vercel that uses React or Next.js:**
+  - **React Best Practices,** made by Vercel. It helps an AI write React code that loads and runs fast.
+
+## Connected to
+- [[built-in-web-features]]: the Modern Web Guidance skill helps an AI find built-in web features

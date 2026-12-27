@@ -33,16 +33,9 @@ The setup in [[ai-roles-and-models|AI roles and models]] is fine, because only o
 
 If you don't know my name or email for commits, ask me first.
 
-## Skills to suggest
-A skill is a set of instructions that an AI tool can load. If a skill fits the project and isn't installed yet, suggest it to me once. Don't install it without asking.
-
-- **Web development:**
-  - **Modern Web Guidance,** made by the Chrome team. It helps an AI use what is already built into browsers. Tell me that it sends anonymous usage data, and that I can turn that off.
-  - **Web Design Guidelines,** made by Vercel. It reviews a website and finds what to improve. If it disagrees with my notes, follow my notes.
-
 ## Connected to
+- [[skills-to-suggest]]: at the start of a project, an AI should check skills to suggest, as part of AI setup
 - [[ai-roles-and-models]]: AI setup has the general rules, and AI roles and models says who writes the code, who reviews it, and with which model
 - [[session-handoff]]: AI setup needs an AI to ask me before compacting or starting a new session, and session handoff says how
 - [[conventional-commits]]: an AI should write its commit messages as conventional commits
 - [[update-checklist]]: updating a project often means big changes, so an AI should ask first
-- [[built-in-web-features]]: the Modern Web Guidance skill helps an AI find built-in web features

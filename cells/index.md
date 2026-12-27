@@ -39,6 +39,7 @@
 - [[ai-setup]]: How I want an AI to work with me. Use at the start of every task, in any project, and before committing.
 - [[ai-roles-and-models]]: Who writes the code, who reviews it, and which AI model to use. Use before writing or reviewing code.
 - [[session-handoff]]: What to do when an AI session gets long, and how to continue the work in a new one. Use before compacting or starting a new session.
+- [[skills-to-suggest]]: Which skills an AI should suggest for each kind of project. Use when starting or joining a project.
 
 ## programming
 - [[variables]]: What a variable is and why it matters.
