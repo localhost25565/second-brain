@@ -8,7 +8,7 @@ summary: How I want an AI to work with me. Use at the start of every task, in an
 ## Ask me before big changes
 Always ask me first before you make a very big change. A change is big when it's hard to undo, or affects the whole project. For example:
 
-- updating or replacing the main tool, or a library the project depends on
+- updating the main tool, replacing a library, or a library update that can break things
 - deleting files or data
 - changing how the project is organized, or rewriting a large part of it
 - changing the database
