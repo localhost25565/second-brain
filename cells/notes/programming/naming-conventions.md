@@ -8,12 +8,13 @@ summary: How to name things in code. Use when writing or reviewing code in any l
 ## What are naming conventions?
 Naming conventions are rules for how to name things in code. They're like labels in a kitchen: when every jar is labeled the same way, anyone can find the sugar.
 
-## Which style to follow
-Every programming language has its own usual style. The same name can be written as `playerHealth` in one language and `player_health` in another. Choose in this order:
+## Which style to use
+Most programming languages have their own usual style. The same name can be written as `playerHealth` in one language and `player_health` in another.
 
-1. **The project's style:** if the project already has one, follow it, even if you like another style better.
-2. **The language's style:** if it's a new project, follow what is normal for that language. If you're not sure, look it up first.
-3. **Your own style:** if the language has no clear rule, pick one style and use it everywhere.
+- **If it's required, follow it.** Sometimes the language needs names written a certain way for the code to work, or the project or team has a rule.
+- **If it's not required, it's up to you.** You can use your own style. The language's usual style is a good choice, because other people will find your code easier to read.
+
+Whichever you pick, try to use the same style in the whole project.
 
 ## How to pick a good name
 These work in any language. Only the way you write them changes.
