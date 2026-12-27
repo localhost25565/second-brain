@@ -17,20 +17,35 @@ A session can only hold so much. When it's getting full, or the task changes, st
 Say which one you suggest, and why. Ask early, before the tool compacts by itself.
 
 ## What to write in the handoff
-Give it to me as one message that I can paste into the new session:
+Give it to me as one message that I can paste into the new session.
+
+**Always include:**
+
+- **Goal:** what we want in the end
+- **Next:** the very next step
+
+**Add only if there is something to say:**
+
+- **Rules:** if I asked for something to be done, or not done, a certain way
+- **Done:** if a part is finished and works
+- **Failed:** if we tried something that didn't work, and why
+- **Problems:** if something is still broken or not sure
+- **Decisions:** if we chose something, and why
+- **Files:** if some files are important or changed
+
+This is a guide, not a form to fill in. Don't add a part just to fill it, and don't make anything up. If something important doesn't fit here, add it anyway.
+
+When compacting, keep these same things.
+
+## Example
+A small task, where nothing failed and nothing is broken:
 
 ```
-Goal:       what we want in the end
-Rules:      what I asked for, and what not to do
-Done:       what is finished and works
-Failed:     what we tried, and why it didn't work
-Problems:   what is still broken or not sure
-Decisions:  what we chose, and why
-Files:      the important files, and what changed
-Next:       the very next step, then the rest
+Goal:  a login page for the shop
+Done:  the form works on phone and desktop
+Rules: keep the button on
+Next:  add the "Forgot password" link
 ```
-
-Leave out a line if there is nothing to say. When compacting, keep these same things.
 
 ## Good to know
 - The new session knows nothing, so don't write "as we said before".
