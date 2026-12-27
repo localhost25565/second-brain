@@ -22,9 +22,10 @@ Some people can't use a mouse or a touch screen. Others are just faster with a k
 1. **Put the focus on the first field,** so people can start typing right away.
 2. **Be careful on phones.** This can open the keyboard right away and cover the screen. If people need to read something first, let them tap the field themselves.
 3. **If there is a lot to read first,** put the focus on the title, so the screen doesn't skip past the text.
-4. **Keep the focus inside** while the pop-up is open. Tab goes from the last button back to the first field.
-5. **Let Escape close it,** and add a button that closes it too.
-6. **When it closes, go back** to the button that opened it.
+4. **If it asks about something that can't be undone,** like "Delete your account?", it's usually better to put the focus on "Cancel", not "Delete". If people press Enter by mistake, nothing is lost.
+5. **Keep the focus inside** while the pop-up is open. Tab goes from the last button back to the first field.
+6. **Let Escape close it,** and add a button that closes it too.
+7. **When it closes, go back** to the button that opened it.
 
 **Example:** people press "Add contact". The pop-up opens, and they can type in "Name" right away. After they save, the focus is back on "Add contact".
 
@@ -33,3 +34,4 @@ Put the mouse away and do the main task with only the keyboard. You should alway
 
 ## Connected to
 - [[forms]]: people should be able to fill in and send forms with only the keyboard
+- [[undo-and-confirm]]: use a question like "Delete?" only when it can't be undone, and put the focus on the safe button
