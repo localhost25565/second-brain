@@ -58,3 +58,6 @@
 - [[branching]]: How to work on a change without breaking the main code. Use when starting a new feature or fix.
 - [[conventional-commits]]: How to write clear commit messages. Use when saving changes to version control.
 - [[semantic-versioning]]: How to choose the next version number. Use when releasing a new version.
+
+## writing
+- [[natural-writing]]: How to write so it sounds like a person, not an AI. Use when writing or editing a README, website text, a post or a message.
