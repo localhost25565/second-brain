@@ -124,7 +124,7 @@ function show() {
   const back = notes.flatMap((n) => n.links.filter((l) => l.to === note.id).map((l) => row(n.id, l.why)))
   openNote = note
   $("panel").innerHTML = `<h1>${esc(note.title)}</h1>
-    <div class="meta">${esc([note.topic, ...note.tags.map((t) => "#" + t)].join(" · "))}${note.lastEdited ? `<br>Last edited ${esc(note.lastEdited)}` : ""}</div>
+    <div class="meta">${esc([[note.topic, ...note.subfolders].join(" / "), ...note.tags.map((t) => "#" + t)].join(" · "))}${note.lastEdited ? `<br>Last edited ${esc(note.lastEdited)}` : ""}</div>
     ${note.summary && `<div class="summary">${inline(note.summary)}</div>`}
     ${markdown(note.body)}
     ${note.links.length ? "<h2>Links to</h2>" + note.links.map((l) => row(l.to, l.why)).join("") : ""}
@@ -198,7 +198,7 @@ svg.addEventListener("wheel", (e) => {
 $("search").oninput = (e) => {
   const words = e.target.value.toLowerCase().split(/\s+/).filter(Boolean)
   for (const n of notes) {
-    const text = [n.title, n.topic, n.summary, n.body, ...n.tags].join(" ").toLowerCase()
+    const text = [n.title, n.topic, ...n.subfolders, n.summary, n.body, ...n.tags].join(" ").toLowerCase()
     n.el.classList.toggle("miss", !words.every((w) => text.includes(w)))
   }
 }

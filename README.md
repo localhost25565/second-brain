@@ -11,7 +11,7 @@ vault/        the notes
   index.md    one line per note
   images/     pictures used in notes
   sandbox/    raw notes, not sorted yet
-  game-dev/   one folder per topic
+  game-dev/   one folder per topic, with subfolders if needed
 ```
 
 ## See the graph

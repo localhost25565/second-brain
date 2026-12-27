@@ -28,6 +28,7 @@ function parse(path: string, text: string) {
     id,
     path,
     topic: path.includes("/") ? path.split("/")[0] : "other",
+    subfolders: path.split("/").slice(1, -1), // folders between the topic and the note
     title: info.title || id,
     summary: info.summary || "",
     lastEdited: info["last-edited"] || "",
