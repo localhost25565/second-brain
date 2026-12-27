@@ -18,7 +18,7 @@ Only add what the game has.
 - **Time:** pause, slow down, speed up, move the day-night cycle
 - **World:** jump to a level, change the weather
 - **Enemies:** spawn one, freeze them, remove them all
-- **Info:** show FPS (how smoothly the game runs) the player's position, and hitboxes (the areas that can hit or be hit)
+- **Info:** show FPS (how smoothly the game runs), the player's position, and hitboxes (the areas that can hit or be hit)
 
 ## How to add them
 1. Keep all the constants in one file, so they are easy to find and change. The game should read them from there each time, so a change shows right away.

@@ -38,7 +38,7 @@ Highlight anything too big for the game, like a huge texture.
 4. If an asset is broken, show its name and the error.
 
 ## Remove it before publishing
-**Important:** the final build must not have the asset viewer. Remove it the same way as the [[game-debug-controls]]. Keep the assets themselves, because the game needs them.
+**Important:** the final build must not have the asset viewer. Remove it the same way as the [[game-debug-controls|debug controls]]. Keep the assets themselves, because the game needs them.
 
 ## Connected to
 - [[game-debug-controls]]: open the asset viewer from a button there
