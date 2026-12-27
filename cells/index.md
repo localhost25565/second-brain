@@ -7,6 +7,7 @@
 ## design-system
 - [[dark-mode]]: How to make a dark version of an app that is easy to read. Use when choosing colors or building any screen.
 - [[screen-states]]: Every screen that shows data needs a loading, empty, error and offline state. Use when designing or building any screen.
+- [[ui-writing]]: How to write clear and friendly text for an app. Use when writing buttons, labels, messages or any text people see.
 
 ### accessibility
 - [[reduce-motion]]: Follow the user's setting for less animation. Use when adding any animation or movement to an app, website or game.

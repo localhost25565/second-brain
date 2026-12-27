@@ -11,7 +11,10 @@ This folder holds the owner's notes, in `cells/` (like brain cells). Treat them 
 
 ## Saving a note
 
-1. Check the index first. If a note on the same idea exists, update it instead.
+1. Check the index first, and decide where it belongs:
+   - **Add it to an existing note** if it's about the same idea, like a new tip or one more case. Example: the offline state went into the screen states note.
+   - **Make a new note** if it's a different idea, or if adding it would make the note long or mix two topics. Then connect the two notes.
+   - If it could go either way, add it to the existing note. It can be split later.
 2. Put the file in the topic folder in `cells/notes/` that fits, or `cells/notes/sandbox/` if unsure. Make a new topic folder only when nothing fits.
    - A topic can have subfolders, like `cells/notes/topic/subtopic/note.md`. Use one when several notes in a topic belong together, or when the owner asks. One level of subfolders is usually enough.
 3. Keep it to one idea, in short, plain words.
