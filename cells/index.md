@@ -24,9 +24,9 @@
 - [[game-asset-viewer]]: A screen for checking each model, animation, sprite and sound on its own. Use when a game has art or sound, or is about to be published.
 
 ## preferences
-- [[ai-setup]]: How I want an AI to work with me. Use at the start of every task, in any project.
+- [[ai-setup]]: How I want an AI to work with me. Use at the start of every task, in any project, and before committing.
 - [[preferred-tools]]: The tools to pick by default. Use when starting a project, writing code or choosing a library.
-- [[project-defaults]]: Rules that every new project starts with. Use when starting a project, writing any text or code for one, or committing.
+- [[project-defaults]]: Rules that every new project starts with. Use when starting a project or writing any text or code for one.
 
 ## programming
 - [[variables]]: What a variable is and why it matters.
