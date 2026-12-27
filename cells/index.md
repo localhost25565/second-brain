@@ -27,9 +27,6 @@
 - [[variables]]: What a variable is and why it matters.
 - [[functions]]: What a function is and why it matters.
 - [[naming-conventions]]: How to name things in code. Use when writing or reviewing code in any language.
-- [[branching]]: How to work on a change without breaking the main code. Use when starting a new feature or fix.
-- [[conventional-commits]]: How to write clear commit messages. Use when saving changes to version control.
-- [[semantic-versioning]]: How to choose the next version number. Use when releasing a new version.
 
 ### flow-control
 - [[if-statement]]: What an if statement is and why it matters.
@@ -38,3 +35,8 @@
 - [[for-loop]]: What a for loop is and why it matters.
 - [[while-loop]]: What a while loop is and why it matters.
 - [[for-vs-while]]: When to use a for loop and when to use a while loop. Use when code has to repeat something.
+
+### version-control
+- [[branching]]: How to work on a change without breaking the main code. Use when starting a new feature or fix.
+- [[conventional-commits]]: How to write clear commit messages. Use when saving changes to version control.
+- [[semantic-versioning]]: How to choose the next version number. Use when releasing a new version.
