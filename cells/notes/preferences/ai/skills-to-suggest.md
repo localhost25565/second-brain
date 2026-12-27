@@ -2,11 +2,17 @@
 title: Skills to suggest
 tags: [ai, setup, tools]
 last-edited: 2026-12-27
-summary: Which skills an AI should suggest for each kind of project. Use when starting or joining a project.
+summary: Which skills an AI should suggest for each kind of project. Use only once, when setting up a new project or joining one.
 ---
 
 ## What is a skill?
-A skill is a set of instructions that an AI tool can load. If a skill fits the project and isn't installed yet, suggest it to me once. Don't install it without asking. When you ask, also ask where I want it: only in this project, or globally (for all my projects). If a skill disagrees with my notes, follow my notes.
+A skill is a set of instructions that an AI tool can load.
+
+## When to suggest skills
+Check this list only once, when setting up a new project or joining one. Suggest all the skills that fit and aren't installed yet, together in one message. After that, don't check the list or suggest skills again during the project, unless I ask.
+
+## How to suggest them
+Don't install a skill without asking. When you ask, also ask where I want it: only in this project, or globally (for all my projects). If a skill disagrees with my notes, follow my notes.
 
 ## For any project
 - **find-skills,** made by Vercel. It helps an AI search for more skills that fit the project. When it finds one, tell me who made it, what it does and why it helps, then ask me before you install it. Anyone can publish a skill, so prefer well-known makers.

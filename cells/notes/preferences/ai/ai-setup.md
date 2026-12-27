@@ -34,7 +34,7 @@ The setup in [[ai-roles-and-models|AI roles and models]] is fine, because only o
 If you don't know my name or email for commits, ask me first.
 
 ## Connected to
-- [[skills-to-suggest]]: at the start of a project, an AI should check skills to suggest, as part of AI setup
+- [[skills-to-suggest]]: an AI should check this list only once, when setting up a new project or joining one
 - [[ai-roles-and-models]]: AI setup has the general rules, and AI roles and models says who writes the code, who reviews it, and with which model
 - [[session-handoff]]: AI setup needs an AI to ask me before compacting or starting a new session, and session handoff says how
 - [[conventional-commits]]: an AI should write its commit messages as conventional commits
