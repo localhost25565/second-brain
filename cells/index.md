@@ -53,6 +53,7 @@
 - [[ai-setup]]: How I want an AI to work with me. Use at the start of every task, in any project, and before committing.
 - [[how-to-answer-me]]: How an AI should write its answers to me. Use for every answer, in any project.
 - [[ask-me-before-building]]: How an AI should ask me questions until the plan is clear. Use before a new project or a new feature, or when a request isn't clear.
+- [[learn-from-my-corrections]]: How an AI should turn my corrections into notes, so I don't have to repeat them. Use at the end of a task where I changed or corrected something.
 - [[ai-roles-and-models]]: Who writes the code, who reviews it, and which AI model to use. Use before writing or reviewing code.
 - [[session-handoff]]: What to do when an AI session gets long, and how to continue the work in a new one. Use before compacting or starting a new session.
 - [[skills-to-suggest]]: Which skills an AI should suggest for each kind of project. Use only once, when setting up a new project or joining one.

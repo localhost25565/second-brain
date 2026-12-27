@@ -16,7 +16,7 @@ When you work on another project with the owner, watch for things worth keeping:
 - the owner learned something new
 - the owner made a decision, and why
 - a hard problem was solved, and what fixed it
-- the owner corrected you, or said how they like something done
+- the owner corrected you, or said how they like something done. Follow the note `learn-from-my-corrections.md`
 
 Suggest it when the task is done, not in the middle. Say in one or two lines what you would save, and whether it is a new note or goes into an existing one.
 

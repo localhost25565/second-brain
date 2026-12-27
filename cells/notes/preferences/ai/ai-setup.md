@@ -34,6 +34,7 @@ The setup in [[ai-roles-and-models|AI roles and models]] is fine, because only o
 If you don't know my name or email for commits, ask me first.
 
 ## Connected to
+- [[learn-from-my-corrections]]: at the end of a task, an AI should suggest saving what it learned from my corrections
 - [[ask-me-before-building]]: before a new project or feature, or when a request isn't clear, an AI should ask me questions first, and the rules in AI setup for big changes still apply
 - [[how-to-answer-me]]: read it at the start of every task too, because it says how an AI should write its answers to me
 - [[skills-to-suggest]]: an AI should check this list only once, when setting up a new project or joining one
