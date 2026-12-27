@@ -13,18 +13,19 @@ Always call them **debug controls**, in every project.
 ## What to put in them
 Only add what the game has.
 
-- **Constants:** change numbers like speed, gravity and damage
-- **Player:** set health, give items
-- **Time:** pause, slow down, move the day-night cycle
-- **World:** jump to a level, spawn an enemy
-- **Info:** show FPS (how smoothly the game runs) and the player's position
+- **Constants:** change numbers like speed, gravity, jump height and damage
+- **Player:** set health, refill it, turn off dying, give items or money
+- **Time:** pause, slow down, speed up, move the day-night cycle
+- **World:** jump to a level, change the weather
+- **Enemies:** spawn one, freeze them, remove them all
+- **Info:** show FPS (how smoothly the game runs) the player's position, and hitboxes (the areas that can hit or be hit)
 
 ## How to add them
-1. Keep all the constants in one file, so they are easy to find and change.
+1. Keep all the constants in one file, so they are easy to find and change. The game should read them from there each time, so a change shows right away.
 2. Open and close the controls with one key, or a small button on mobile.
 3. Use a pop-up if you want to see the change right away. Use a full screen if there are a lot of options.
 4. When you add a new feature, add its controls too.
-5. Add a reset button to go back to the normal values.
+5. Add a reset button to go back to the normal values, and a copy button so you can save the good ones in your code.
 
 ## Example
 The player feels too slow, so you want to try a higher speed.
@@ -43,4 +44,5 @@ Change the speed from 5 to 10, and the player is faster right away. If it feels 
 
 - Keep the debug code in its own folder.
 - Load it only while developing, not in the final build.
-- Check the final build before you publish.
+- Make sure the game still works without it.
+- Check the final build before you publish: the key and the button should do nothing.

@@ -13,17 +13,23 @@ Always call it the **asset viewer**, in every project.
 ## What to put in it
 Only add what the game has.
 
-- **All assets:** a list with search, and next and previous buttons
-- **3D models:** turn and zoom, and show the wireframe (the lines that make up the model)
-- **2D sprites:** zoom in, and see the full sprite sheet (all the frames in one image)
-- **Animations:** play, pause, loop and change speed
+- **All assets:** a list with search, next and previous buttons, and a choice of background color
+- **3D models:** turn, zoom and reset the view, change the light, and show the wireframe (the lines that make up the model) or the skeleton (the bones that move it)
+- **2D sprites:** zoom in without blur, and see the full sprite sheet (all the frames in one image)
+- **Animations:** play, pause, loop, change speed, and go one frame at a time
 - **Sounds:** play and stop
+- **Hitboxes:** show the areas that can hit or be hit
+
+**Extras, only if you need them:** put something of known size beside a model to check its scale, view each texture on its own, switch between detail levels (simpler versions of a model for when it's far away), or repeat an image to check that its edges line up.
 
 ## Info to show
-- **All assets:** name, file path and file size
-- **3D models:** number of triangles, textures and animations
-- **2D sprites:** width, height and number of frames
-- **Animations and sounds:** length
+- **All assets:** name, type, file path (with a copy button) and file size
+- **3D models:** size in the game, and number of triangles, points (vertices), materials, textures, bones and animations
+- **2D sprites:** width, height, number of frames, and whether the background is see-through
+- **Animations:** length, frames per second, and whether it loops
+- **Sounds:** length, and mono or stereo
+
+Highlight anything too big for the game, like a huge texture.
 
 ## How to add it
 1. Start with the list, the view and the loop button. Add the rest when you need it.
