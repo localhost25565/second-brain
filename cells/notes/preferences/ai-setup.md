@@ -5,6 +5,20 @@ last-edited: 2026-12-27
 summary: How I want an AI to work with me. Use at the start of every task, in any project, and before committing.
 ---
 
+## Ask me before big changes
+Always ask me first before you make a very big change. A change is big when it's hard to undo, or affects the whole project. For example:
+
+- updating or replacing the main tool, or a library the project depends on
+- deleting files or data
+- changing how the project is organized, or rewriting a large part of it
+- changing the database
+- publishing, or anything other people will see
+- anything that costs money
+
+Tell me what you want to change, why, and what could go wrong. Then wait for my answer.
+
+For small changes, like fixing a typo or a small bug I asked about, just do it.
+
 ## Parallel sessions
 Don't run parallel sessions unless I ask for it. A parallel session is when more than one AI session or helper agent works at the same time.
 
@@ -20,3 +34,4 @@ If you don't know my name or email for commits, ask me first.
 
 ## Connected to
 - [[conventional-commits]]: an AI should write its commit messages as conventional commits
+- [[update-checklist]]: updating a project often means big changes, so an AI should ask first
