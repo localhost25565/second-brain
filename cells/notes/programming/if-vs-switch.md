@@ -26,7 +26,7 @@ Use if, because it checks a range and more than one thing:
 ```
 if health is 0
     show "Game over"
-else if health is less than 20 and player has a potion
+else if health < 20 and has potion
     show "Use your potion"
 ```
 
@@ -44,7 +44,7 @@ switch direction
 ## Good to know
 - Always add a default to a switch, for when nothing matches.
 - In some languages, you must end each choice with `break`, or the next one runs too.
-- If you have a long list of `else if` checking the same value, change it to a switch.
+- If you have a long list of `else if` checking the same value for exact matches, change it to a switch.
 - Pick the one that is easier to read. The speed is almost the same in most programs.
 
 ## Connected to
