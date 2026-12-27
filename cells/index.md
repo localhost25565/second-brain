@@ -7,6 +7,10 @@
 ### accessibility
 - [[reduce-motion]]: Follow the user's setting for less animation. Use when adding any animation or movement to an app, website or game.
 
+## frontend
+- [[responsive-layout]]: How to make a screen fit any size, from phone to desktop. Use when building or changing any screen.
+- [[forms]]: How to make a form that is quick and easy to fill in. Use when a screen asks people to type or choose something.
+
 ## game-dev
 - [[game-debug-controls]]: Controls that change the game while it runs, so it's easy to test. Use when building, testing or publishing a game.
 - [[game-asset-viewer]]: A screen for checking each model, animation, sprite and sound on its own. Use when a game has art or sound, or is about to be published.
