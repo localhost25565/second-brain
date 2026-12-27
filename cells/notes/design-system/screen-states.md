@@ -12,25 +12,27 @@ Screen states are the different ways one screen can look, depending on what is h
 Without them, people see a blank screen. They can't tell if it's still loading, if there's nothing there, or if it's broken.
 
 ## The states to design
-- **Loading:** the data is on its way. Show a spinner, or gray shapes where the content will be.
-- **Empty:** there is nothing to show yet. Say why, and give a button for what to do next.
-- **Error:** something went wrong. Say what happened in plain words, and give a way to fix it, like "Try again".
-- **Offline:** the internet is gone. Say so, keep showing the last saved data if there is any, and load again by itself when the internet is back.
+- **Loading:** the data is on its way. Show a spinner, or gray shapes where the content will be. If you know how long it will take, show a progress bar. Let people do other things while they wait.
+- **Empty:** there is nothing to show yet. Say why, and give a button for what to do next. Don't put important information here, because it disappears once there is data.
+- **Error:** something went wrong. Say what happened in plain words, and give a way to fix it, like "Try again". Show it close to the problem.
+- **Offline:** the internet is gone. Say so with a small message on the screen, not a pop-up. Then keep showing the last saved data if there is any, and load again by itself when the internet is back.
 - **Normal:** the data is there. This is the one most people design first.
 
 ## Example
 A screen that shows your orders:
 
 - **Loading:** gray boxes where the orders will be
-- **Empty:** "You have no orders yet." with a "Start shopping" button
-- **Error:** "We couldn't load your orders." with a "Try again" button
-- **Offline:** the last saved orders, with a small banner: "You're offline. We'll update this when you're back."
+- **Empty:** "No orders yet." with a "Start shopping" button
+- **Error:** "Unable to load orders." with a "Try again" button
+- **Offline:** the last saved orders, with a small banner: "You're offline. Orders will update when you're back online."
 - **Normal:** the list of orders
 
 ## Good to know
 - Never show the empty message while it's still loading. People will think their data is gone.
 - Don't cover the whole screen when the internet drops. Let people keep using what still works.
 - Keep what the person typed when there's an error or the internet drops, so they don't have to type it again.
+- Don't use "we" in messages. It's not clear who "we" is.
+- Don't blame the person for an error, and skip words like "Oops!".
 - Don't show error codes alone, like "Error 500". Most people don't know what they mean.
 
 ## Connected to
