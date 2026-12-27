@@ -12,8 +12,9 @@ A skill is a set of instructions that an AI tool can load. If a skill fits the p
 - **Web development:**
   - **Modern Web Guidance,** made by the Chrome team. It helps an AI use what is already built into browsers. Tell me that it sends anonymous usage data, and that I can turn that off.
   - **Web Design Guidelines,** made by Vercel. It reviews a website and finds what to improve.
-- **Project hosted on Vercel that uses React or Next.js:**
-  - **React Best Practices,** made by Vercel. It helps an AI write React code that loads and runs fast.
+- **Project hosted on Vercel:**
+  - **deploy-to-vercel,** made by Vercel. It puts the project online. Always ask me before you use it to publish, because other people can see it.
+  - **React Best Practices,** made by Vercel, if the project uses React or Next.js. It helps an AI write React code that loads and runs fast.
 - **Next.js project, on any host:**
   - **next-dev-loop,** made by Vercel. After each change, the AI opens the running page and checks that it really works. Tell me that it also needs a tool called agent-browser.
 - **Web project that builds its own components (reusable parts, like buttons and menus):**
@@ -23,3 +24,4 @@ A skill is a set of instructions that an AI tool can load. If a skill fits the p
 
 ## Connected to
 - [[built-in-web-features]]: the Modern Web Guidance skill helps an AI find built-in web features
+- [[release-checklist]]: before using the deploy-to-vercel skill to publish, follow the release checklist
