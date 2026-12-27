@@ -28,11 +28,13 @@ Keep things apart when mixing them could cause a mistake, like "Delete" and "Sav
 To show a group, use space first. If that's not clear enough, put the group in a box or add a thin line.
 
 ## Space for buttons
-Sizes are in points (pt), a unit that looks about the same size on every screen.
+Anything people tap should be at least the size of a fingertip, about 1 cm across. On a website, use **48 by 48 pixels** in CSS.
 
-- **Size to tap:** at least 44 by 44 pt. A small icon is fine, as long as the area around it can be tapped too.
-- **Around a button with a visible shape:** about 12 pt
-- **Around a button that is only text or an icon:** about 24 pt
+- **Small icons are fine,** as long as the area around them can be tapped too, and that area is 48 by 48.
+- **Around a button with a visible shape:** leave about a quarter of that size, or 12 pixels.
+- **Around a button that is only text or an icon:** leave about half of that size, or 24 pixels.
+
+On other platforms, use their own unit for the same size.
 
 ## Example
 A payment screen:
