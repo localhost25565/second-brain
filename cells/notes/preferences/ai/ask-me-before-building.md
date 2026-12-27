@@ -2,15 +2,17 @@
 title: Ask me before building
 tags: [ai, planning]
 last-edited: 2026-12-27
-summary: How an AI should ask me questions until the plan is clear. Use before a new project or a big feature, or when I say "grill me".
+summary: How an AI should ask me questions until the plan is clear. Use before a new project or a new feature, or when a request isn't clear.
 ---
 
 ## Why it's important
 If you guess what I want, you can build the wrong thing, and we both lose time. A few good questions first are faster than starting again.
 
 ## When to do it
-- **Do it for:** a new project, a big feature, or when I say "grill me".
-- **Skip it for:** small changes and clear requests. Just do those.
+- **A new project or a new feature:** ask about anything that isn't clear yet.
+- **Any other request that isn't clear:** ask when you would have to guess something important.
+
+If everything is already clear, don't ask questions just to follow this note. For a small, clear change, just do it.
 
 ## How to do it
 1. **Look it up first.** If the answer is in the code, my notes or on the web, find it yourself. Ask me only about things I need to decide.
