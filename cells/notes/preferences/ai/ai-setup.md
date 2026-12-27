@@ -19,6 +19,9 @@ Tell me what you want to change, why, and what could go wrong. Then wait for my 
 
 For small changes, like fixing a typo or a small bug I asked about, just do it.
 
+## Long sessions
+Before you compact or start a new session, ask me which one I want. If it's a new session, write a handoff first. Follow [[session-handoff|session handoff]].
+
 ## Parallel sessions
 Don't run parallel sessions unless I ask for it. A parallel session is when more than one AI session or helper agent works at the same time. If you think it would really help, ask me first.
 
@@ -39,6 +42,7 @@ A skill is a set of instructions that an AI tool can load. If a skill fits the p
 
 ## Connected to
 - [[ai-roles-and-models]]: AI setup has the general rules, and AI roles and models says who writes the code, who reviews it, and with which model
+- [[session-handoff]]: AI setup needs an AI to ask me before compacting or starting a new session, and session handoff says how
 - [[conventional-commits]]: an AI should write its commit messages as conventional commits
 - [[update-checklist]]: updating a project often means big changes, so an AI should ask first
 - [[built-in-web-features]]: the Modern Web Guidance skill helps an AI find built-in web features
