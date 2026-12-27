@@ -35,11 +35,14 @@
 - [[responsive-layout]]: How to make a screen fit any size, from phone to desktop. Use when building or changing any screen.
 - [[website-on-a-phone]]: Small fixes that make a website feel like a real phone app. Use when building a website that people open on a phone.
 - [[layout-shift]]: How to stop things on a screen from moving by themselves. Use when building or checking any screen.
-- [[forms]]: How to make a form that is quick and easy to fill in. Use when a screen asks people to type or choose something.
-- [[form-errors]]: Show form mistakes right away, next to the field. Use when building or checking any form.
-- [[active-field-in-view]]: Never hide the field a person is typing in. Use when building any form, most of all for phones.
 - [[web-address-remembers]]: Keep what people are looking at in the web address. Use when a web page has filters, tabs, search or pages of results.
 - [[built-in-web-features]]: Use what the browser already has before adding a library. Use when building a website or choosing a web library.
+
+### forms
+- [[forms]]: How to make a form that is quick and easy to fill in. Use when a screen asks people to type or choose something.
+- [[input-types]]: Choose the right input type and keyboard for each field. Use when building or reviewing any form on a website.
+- [[form-errors]]: Show form mistakes right away, next to the field. Use when building or checking any form.
+- [[active-field-in-view]]: Never hide the field a person is typing in. Use when building any form, most of all for phones.
 
 ## game-dev
 - [[game-debug-controls]]: Controls that change the game while it runs, so it's easy to test. Use when building, testing or publishing a game.
