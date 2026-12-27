@@ -6,11 +6,13 @@
 - [[update-checklist]]: How to keep a project's libraries and tools up to date. Use when updating a project or coming back to an old one.
 
 ## design-system
+- [[app-animations]]: When to animate something in an app or website, and how to make it feel quick. Use before adding or changing any animation.
 - [[color-guides-attention]]: How to use color and light to show people where to look. Use when designing a screen, a game level or a visual effect.
 - [[dark-mode]]: How to make a dark version of an app that is easy to read. Use when choosing colors or building any screen.
 - [[give-a-design-its-own-look]]: How to make a design that fits its subject and doesn't look like every other one. Use when designing a new page, app or game screen.
 - [[less-is-more]]: Show only what people need now, in sections that are easy to scan. Use when a screen has a lot of content or options.
 - [[screen-states]]: Every screen that shows data needs a loading, empty, error and offline state. Use when designing or building any screen.
+- [[test-with-difficult-content]]: Try a screen with long, short, missing and huge content. Use before saying any screen is finished.
 - [[spacing]]: How much space to leave on a screen, and what to group together. Use when placing anything on a screen.
 - [[tables]]: How to make a table that is easy to read and compare. Use when showing data in rows and columns.
 - [[ui-writing]]: How to write clear and friendly text for an app. Use when writing buttons, labels, messages or any text people see.
@@ -23,7 +25,7 @@
 
 ## frontend
 - [[responsive-layout]]: How to make a screen fit any size, from phone to desktop. Use when building or changing any screen.
-- [[layout-shift]]: How to stop things from moving while a screen loads. Use when building or checking any screen that loads images, data or fonts.
+- [[layout-shift]]: How to stop things on a screen from moving by themselves. Use when building or checking any screen.
 - [[forms]]: How to make a form that is quick and easy to fill in. Use when a screen asks people to type or choose something.
 - [[form-errors]]: Show form mistakes right away, next to the field. Use when building or checking any form.
 - [[active-field-in-view]]: Never hide the field a person is typing in. Use when building any form, most of all for phones.

@@ -2,7 +2,7 @@
 title: Layout shift
 tags: [ui, layout, performance]
 last-edited: 2026-12-27
-summary: How to stop things from moving while a screen loads. Use when building or checking any screen that loads images, data or fonts.
+summary: How to stop things on a screen from moving by themselves. Use when building or checking any screen.
 ---
 
 ## What is a layout shift?
@@ -22,6 +22,12 @@ The main rule: **save the space before the content arrives.**
 - **Fonts:** load the important ones early, and choose a backup font with a similar size, so the text doesn't move when the real font appears.
 - **Animations:** move or scale the thing itself, without changing the space it takes up. Then nothing around it moves.
 
+## Things that move after loading
+- **A button that changes its text,** like "Save" to "Saving...": make it wide enough for the longest one.
+- **An error message:** keep a space for it, so it doesn't push the button down.
+- **Numbers that change,** like a timer or a price: use digits with the same width.
+- **Something that turns bold** when people choose it: change its color instead, because bold text is wider.
+
 ## Example
 An article with a photo at the top:
 
@@ -31,8 +37,9 @@ An article with a photo at the top:
 ## How to check
 1. Load the screen on a slow connection, and watch for anything that moves.
 2. Scroll all the way down, because things that load later can move too.
-3. Try it on a small screen, where a small change can push a lot of content.
-4. On a website, the browser's developer tools can show what moved. The score is called CLS (Cumulative Layout Shift), and 0.1 or less is good.
+3. Press the buttons and send a form with a mistake. Watch what moves.
+4. Try it on a small screen too.
+5. On a website, the browser's developer tools can show what moved. The score is called CLS (Cumulative Layout Shift), and 0.1 or less is good.
 
 ## Good to know
 Moving is fine when people expect it, like when they tap to open a section. Make it happen right after the tap.
