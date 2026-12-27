@@ -15,7 +15,7 @@ Built-in features are things HTML, CSS and JavaScript can already do in the brow
 
 ## How to choose
 1. **Look for a built-in feature first.** Search for what you need, because there may be a new one you don't know yet.
-2. **Check if browsers support it.** Look at its Baseline status, on MDN or Can I Use.
+2. **Check if browsers support it.** Baseline shows which features work in all the main browsers. Look it up on webstatus.dev first. If you can't find it there, use Can I Use, then MDN.
 3. **Decide with this:**
    - **Widely available:** use it. All the main browsers have had it for about two and a half years or more.
    - **Newly available:** all the main browsers have it, but people with older ones may not. Use it if the page still works without it.
