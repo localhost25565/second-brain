@@ -7,7 +7,7 @@ This folder holds the owner's notes. Treat them as how the owner likes things do
 1. Read `vault/index.md`. It has one line per note.
 2. Open only the notes that fit the task. Don't read the whole vault.
 3. Follow what they say. If a note doesn't suit the project, say so before going another way.
-4. To find notes that point to the one you opened, search the vault for `[[its-file-name]]`.
+4. To find notes that point to the one you opened, search the vault for `[[its-file-name`.
 
 ## Saving a note
 
@@ -35,6 +35,17 @@ summary: What the note is about, in one short sentence.
 - Name the file in lowercase with dashes, like `game-debug-controls.md`. Every file name must be unique across the vault.
 - `last-edited` is the day the note was last changed. Set it to today whenever you change a note. If it is over a year old, check that tools and versions the note mentions are still current.
 - Don't invent the owner's experiences or opinions.
+
+## Updating a note
+
+When a note changes, update everything connected to it too, so nothing is left out of date.
+
+1. **Its line in `vault/index.md`:** keep it the same as the note's summary.
+2. **Notes that link to it:** search the vault for `[[its-file-name`, and fix anything that is no longer true.
+3. **Notes it links to:** check that they still agree with it.
+4. **Renamed something?** Search the whole folder for the old name, including this guide and `README.md`, and change it everywhere.
+
+Change only what the update affects. If two notes disagree and it isn't clear which is right, ask the owner. At the end, tell the owner which other files changed.
 
 ## Keep notes simple
 
