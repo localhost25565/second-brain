@@ -6,7 +6,7 @@ summary: What a variable is and why it matters.
 ---
 
 ## What is a variable?
-A variable is a box with a label on it. The label is the name, and what's inside is the value.
+A variable is a name that holds a value in a program. It's like a box with a label on it: the label is the name, and what's inside is the value.
 
 Say you have two boxes, one for toys and one for food:
 
