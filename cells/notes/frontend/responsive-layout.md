@@ -17,7 +17,7 @@ People use phones, tablets, laptops and big monitors. They also turn their phone
 3. **Use one column when it's narrow.** Add more columns when there is room.
 4. **Keep the same features on every size.** If something doesn't fit, move it into a menu. Don't remove it.
 5. **Leave room for bigger text.** Some people make the text larger, so let boxes grow and text wrap to the next line.
-6. **Keep things away from the edges.** The camera, rounded corners or system bars can cover them.
+6. **Keep things inside the safe area,** so nothing covers them.
 
 ## Example
 A shop page:
@@ -31,3 +31,6 @@ A shop page:
 - Slowly make the window smaller and look for text that is cut off or things that overlap.
 - Try it sideways, and with bigger text.
 - Images are not stretched.
+
+## Connected to
+- [[spacing]]: how margins, the safe area and the space between things work in a responsive layout
