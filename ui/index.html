@@ -11,15 +11,15 @@
   input { pointer-events: auto; width: 260px; padding: 9px 14px; font: inherit; color: #fff; background: #20252e; border: 1px solid #39414e; border-radius: 8px }
   .dot { display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 50% }
   #count { position: absolute; left: 20px; bottom: 14px; color: #98a1b0; font-size: 14px }
-  svg { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none }
-  line { stroke: #4a5464; stroke-width: 1.5 }
-  line.on { stroke: #7cc4ff; stroke-width: 2.5 }
-  .node { cursor: pointer; outline: none }
-  .node text { fill: #c3c9d4; font-size: 14px; text-anchor: middle; paint-order: stroke; stroke: #14171d; stroke-width: 5px }
-  .node.open circle, .node:focus-visible circle { stroke: #fff; stroke-width: 3 }
-  .node.open text { fill: #fff; font-weight: 700 }
-  .node.old { opacity: .5 }
-  .node.miss { opacity: .12 }
+  #graph { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none }
+  #graph line { stroke: #4a5464; stroke-width: 1.5 }
+  #graph line.on { stroke: #7cc4ff; stroke-width: 2.5 }
+  #graph .node { cursor: pointer; outline: none }
+  #graph .node text { fill: #c3c9d4; font-size: 14px; text-anchor: middle; paint-order: stroke; stroke: #14171d; stroke-width: 5px }
+  #graph .node.open circle, #graph .node:focus-visible circle { stroke: #fff; stroke-width: 3 }
+  #graph .node.open text { fill: #fff; font-weight: 700 }
+  #graph .node.old { opacity: .5 }
+  #graph .node.miss { opacity: .12 }
   aside { overflow-y: auto; padding: 32px; background: #1c2129; overflow-wrap: anywhere }
   h1 { margin: 0 0 6px; color: #fff; font-size: 27px; line-height: 1.25 }
   h2, h3 { margin: 28px 0 6px; color: #fff; font-size: 18px }
@@ -30,6 +30,8 @@
   code { background: #262d38; padding: 1px 5px; border-radius: 4px; font-size: .88em }
   pre { overflow-x: auto; padding: 14px; background: #12151a; border-radius: 8px; line-height: 1.5; overflow-wrap: normal }
   pre code { padding: 0; background: none }
+  img { max-width: 100%; border-radius: 8px; vertical-align: top }
+  .diagram { overflow-x: auto; margin: 12px 0; padding: 14px; background: #12151a; border-radius: 8px } .diagram svg { height: auto }
   a { color: #7cc4ff }
   .link { margin: 10px 0 } .link small { display: block }
   @media (max-width: 760px) { body { grid-template: 45vh 1fr / 1fr } aside { padding: 22px } }
@@ -50,9 +52,17 @@ let notes = [], byId = new Map(), edges = [], color = {}, view = { x: -400, y: -
 // ---------- Markdown: only what the notes use ----------
 const noteLink = (id, label) => byId.has(id) ? `<a href="#${encodeURIComponent(id)}">${label ?? esc(byId.get(id).title)}</a>` : `${label ?? esc(id)} <small>(no note yet)</small>`
 
+// Image paths are relative to the note, so they work on GitHub too
+let openNote = null
+const image = (alt, src) => {
+  const url = /^https?:/.test(src) ? src : new URL(src, `${location.origin}/files/${openNote.path}`).pathname
+  return `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${alt}"></a>`
+}
+
 function inline(text) {
   return text.split(/(`[^`]+`)/).map((part) => part.length > 2 && part[0] === "`" ? `<code>${esc(part.slice(1, -1))}</code>` :
     esc(part)
+      .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) => image(alt, src))
       .replace(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]/g, (_, id, label) => noteLink(id.trim(), label))
       .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
       .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")).join("")
@@ -60,6 +70,7 @@ function inline(text) {
 
 function markdown(text) {
   return text.split(/(```[\s\S]*?```)/).map((part) => {
+    if (part.startsWith("```mermaid")) return `<div class="diagram"><pre><code>${esc(part.replace(/^```.*\n/, "").replace(/\n?```$/, ""))}</code></pre></div>`
     if (part.startsWith("```")) return `<pre><code>${esc(part.replace(/^```.*\n/, "").replace(/\n?```$/, ""))}</code></pre>`
     let html = "", list = "", para = []
     const flush = () => { if (para.length) html += `<p>${inline(para.join(" "))}</p>`; para = [] }
@@ -76,6 +87,33 @@ function markdown(text) {
   }).join("")
 }
 
+// ---------- Mermaid diagrams: loaded only when a note has one ----------
+let mermaidReady = null
+const loadMermaid = () => mermaidReady ??= new Promise((done, fail) => {
+  const script = document.createElement("script")
+  script.src = "https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js"
+  script.integrity = "sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F"
+  script.crossOrigin = "anonymous"
+  script.onload = () => { mermaid.initialize({ startOnLoad: false, theme: "dark", suppressErrorRendering: true }); done() }
+  script.onerror = () => { mermaidReady = null; script.remove(); fail(new Error("Diagrams need an internet connection.")) }
+  document.head.append(script)
+})
+
+let diagramCount = 0
+async function drawDiagrams() {
+  for (const box of document.querySelectorAll(".diagram")) {
+    try {
+      await loadMermaid()
+      box.innerHTML = (await mermaid.render(`diagram-${diagramCount++}`, box.textContent)).svg
+    } catch (error) {
+      // Keep the text readable and say what went wrong
+      const note = document.createElement("small")
+      note.textContent = `Could not draw this diagram. ${error.message}`
+      box.append(note)
+    }
+  }
+}
+
 // ---------- Side panel ----------
 function show() {
   const note = byId.get(decodeURIComponent(location.hash.slice(1)))
@@ -84,6 +122,7 @@ function show() {
   if (!note) { $("panel").innerHTML = notes.length ? "<p>Click a note to read it.</p>" : "<p>No notes yet. Add a markdown file to the vault folder.</p>"; return }
   const row = (id, why) => `<div class="link"><span class="dot" style="background:${color[byId.get(id)?.topic] ?? "#666"}"></span>${noteLink(id)}<small>${inline(why)}</small></div>`
   const back = notes.flatMap((n) => n.links.filter((l) => l.to === note.id).map((l) => row(n.id, l.why)))
+  openNote = note
   $("panel").innerHTML = `<h1>${esc(note.title)}</h1>
     <div class="meta">${esc([note.topic, ...note.tags.map((t) => "#" + t)].join(" · "))}${note.lastEdited ? `<br>Last edited ${esc(note.lastEdited)}` : ""}</div>
     ${note.summary && `<div class="summary">${inline(note.summary)}</div>`}
@@ -91,6 +130,7 @@ function show() {
     ${note.links.length ? "<h2>Links to</h2>" + note.links.map((l) => row(l.to, l.why)).join("") : ""}
     ${back.length ? "<h2>Mentioned in</h2>" + back.join("") : ""}`
   $("panel").scrollTop = 0
+  drawDiagrams()
 }
 
 // ---------- Graph ----------

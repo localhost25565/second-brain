@@ -37,6 +37,12 @@ summary: What it says, and when it is useful. One line.
 - Sections other than "Connected to" are up to you. Use what the idea needs.
 - Don't invent the owner's experiences or opinions.
 
+## Images and diagrams
+
+- Add one only when it explains something better than words.
+- For a flow, a structure or a simple chart, write a Mermaid diagram in a ` ```mermaid ` code block. It is text, so any AI can read it too.
+- Put image files in `vault/images/` and link them from the note: `![What the image shows](../images/file-name.png)`. Describe the image well, because some AIs only see that text.
+
 ## Links
 
 - Link only when reading one note would really help with the other. One to three links is normal, and none is fine.

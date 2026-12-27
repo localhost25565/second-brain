@@ -9,6 +9,7 @@ package.json  the start command for the viewer
 ui/           the graph viewer
 vault/        the notes
   index.md    one line per note
+  images/     pictures used in notes
   sandbox/    raw notes, not sorted yet
   game-dev/   one folder per topic
 ```
@@ -22,6 +23,8 @@ bun start
 ```
 
 Open http://localhost:4321. Click a dot to read the note. Refresh the page after changing a note.
+
+Notes can have images and [Mermaid](https://mermaid.js.org) diagrams. Images go in `vault/images/`. Diagrams need an internet connection to show in the viewer.
 
 ## Use it with an AI
 

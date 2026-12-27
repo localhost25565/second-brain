@@ -1,6 +1,6 @@
 // Reads the vault and serves the graph page. Run from the main folder: bun start
 import { Glob } from "bun";
-import { basename, join } from "node:path";
+import { basename, join, resolve, sep } from "node:path";
 
 const vault = join(import.meta.dir, "..", "vault");
 const linkPattern = /\[\[([^\]|#]+)[^\]]*\]\](?::[ \t]*(.+))?/g;
@@ -26,6 +26,7 @@ function parse(path: string, text: string) {
 
   return {
     id,
+    path,
     topic: path.includes("/") ? path.split("/")[0] : "other",
     title: info.title || id,
     summary: info.summary || "",
@@ -47,6 +48,15 @@ async function readNotes() {
   return notes.sort((a, b) => a.id.localeCompare(b.id));
 }
 
+// Images only, and only from inside the vault
+async function readImage(pathname: string) {
+  let path;
+  try { path = resolve(vault, decodeURIComponent(pathname.slice("/files/".length))); } catch { return null; }
+  if (!path.startsWith(vault + sep) || !/\.(png|jpe?g|gif|webp|avif|svg)$/i.test(path)) return null;
+  const file = Bun.file(path);
+  return (await file.exists()) ? new Response(file, { headers: { "Content-Security-Policy": "sandbox" } }) : null;
+}
+
 const server = Bun.serve({
   hostname: "127.0.0.1", // only this computer can open it
   port: Number(process.env.PORT ?? 4321),
@@ -54,6 +64,7 @@ const server = Bun.serve({
     const { pathname } = new URL(request.url);
     if (pathname === "/") return new Response(Bun.file(join(import.meta.dir, "index.html")));
     if (pathname === "/notes") return Response.json(await readNotes());
+    if (pathname.startsWith("/files/")) return (await readImage(pathname)) ?? new Response("Not found", { status: 404 });
     return new Response("Not found", { status: 404 });
   },
 });
