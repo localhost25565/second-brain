@@ -28,4 +28,5 @@ show "Welcome"
 - Add a limit when you can, like "stop after 5 tries".
 
 ## Connected to
+- [[for-vs-while]]: when to use for and when to use while
 - [[if-statement]]: both ask a yes or no question, but if runs once and while keeps repeating

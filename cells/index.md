@@ -24,3 +24,4 @@
 - [[if-vs-switch]]: When to use if and when to use switch. Use when code has to choose between different paths.
 - [[for-loop]]: What a for loop is and why it matters.
 - [[while-loop]]: What a while loop is and why it matters.
+- [[for-vs-while]]: When to use a for loop and when to use a while loop. Use when code has to repeat something.

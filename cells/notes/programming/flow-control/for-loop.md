@@ -34,4 +34,4 @@ for count from 1 to 5
 - You can stop a loop early, usually with `break`.
 
 ## Connected to
-- [[while-loop]]: the other kind of loop, for when you don't know how many times to repeat
+- [[for-vs-while]]: when to use for and when to use while
