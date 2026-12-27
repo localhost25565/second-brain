@@ -11,6 +11,7 @@
 - [[less-is-more]]: Show only what people need now, in sections that are easy to scan. Use when a screen has a lot of content or options.
 - [[screen-states]]: Every screen that shows data needs a loading, empty, error and offline state. Use when designing or building any screen.
 - [[spacing]]: How much space to leave on a screen, and what to group together. Use when placing anything on a screen.
+- [[tables]]: How to make a table that is easy to read and compare. Use when showing data in rows and columns.
 - [[ui-writing]]: How to write clear and friendly text for an app. Use when writing buttons, labels, messages or any text people see.
 - [[undo-and-confirm]]: Protect people from losing something by mistake. Use when an action deletes, replaces or sends something.
 
