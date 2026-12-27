@@ -1,5 +1,9 @@
 # Index
 
+## checklists
+- [[project-checklist]]: What to do before writing code for a new project. Use when starting any project.
+- [[release-checklist]]: What to do before publishing. Use when a project is about to be released or updated.
+
 ## design-system
 - [[dark-mode]]: How to make a dark version of an app that is easy to read. Use when choosing colors or building any screen.
 - [[screen-states]]: Every screen that shows data needs a loading, empty, error and offline state. Use when designing or building any screen.
