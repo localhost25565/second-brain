@@ -31,6 +31,7 @@
 - [[not-only-color-or-icons]]: Give people more than one way to understand something. Use when showing a status, an icon, a chart or a video.
 
 ## frontend
+- [[semantic-html]]: Use the HTML tag that says what something is. Use when writing or reviewing any web page.
 - [[responsive-layout]]: How to make a screen fit any size, from phone to desktop. Use when building or changing any screen.
 - [[website-on-a-phone]]: Small fixes that make a website feel like a real phone app. Use when building a website that people open on a phone.
 - [[layout-shift]]: How to stop things on a screen from moving by themselves. Use when building or checking any screen.
