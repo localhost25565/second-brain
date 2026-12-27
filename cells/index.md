@@ -3,7 +3,7 @@
 ## design-system
 
 ### accessibility
-No notes yet.
+- [[reduce-motion]]: Follow the user's setting for less animation. Use when adding any animation or movement to an app, website or game.
 
 ## game-dev
 - [[game-debug-controls]]: Controls that change the game while it runs, so it's easy to test. Use when building, testing or publishing a game.
