@@ -16,5 +16,7 @@
 - [[project-defaults]]: Rules that every new project starts with. Use when starting a project or writing any text or code for one.
 
 ## programming
+- [[if-statement]]: What an if statement is and why it matters.
+- [[switch-statement]]: What a switch statement is and why it matters.
 - [[if-vs-switch]]: When to use if and when to use switch. Use when code has to choose between different paths.
 - [[variables]]: What a variable is and why it matters.
