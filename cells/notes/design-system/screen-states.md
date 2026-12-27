@@ -31,9 +31,7 @@ A screen that shows your orders:
 - Never show the empty message while it's still loading. People will think their data is gone.
 - Don't cover the whole screen when the internet drops. Let people keep using what still works.
 - Keep what the person typed when there's an error or the internet drops, so they don't have to type it again.
-- Don't use "we" in messages. It's not clear who "we" is.
-- Don't blame the person for an error, and skip words like "Oops!".
-- Don't show error codes alone, like "Error 500". Most people don't know what they mean.
 
 ## Connected to
+- [[ui-writing]]: how to write the messages in screen states, like the empty and error messages
 - [[reduce-motion]]: loading animations should follow the reduce motion setting

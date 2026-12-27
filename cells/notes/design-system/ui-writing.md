@@ -26,9 +26,11 @@ People read quickly and often just scan. If the words are confusing, they stop, 
 - **Question:** "Delete this photo?" with "Delete" and "Cancel", not "Are you sure?" with "Yes" and "No"
 
 ## Good to know
+- Don't use "we" in messages. It's not clear who "we" is. Say "Unable to load orders", not "We couldn't load your orders".
+- Don't blame the person for an error, and skip words like "Oops!".
+- Don't show error codes alone, like "Error 500". Most people don't know what they mean.
 - Being clear is more important than being funny or clever.
 - Read it out loud. If it sounds strange, change it.
 
 ## Connected to
-- [[screen-states]]: the empty, error and offline messages in screen states should follow UI writing
 - [[forms]]: the labels and error messages in forms should follow UI writing

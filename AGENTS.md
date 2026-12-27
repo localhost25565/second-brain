@@ -51,6 +51,17 @@ When a note changes, update everything connected to it too, so nothing is left o
 
 Change only what the update affects. If two notes disagree and it isn't clear which is right, ask the owner. At the end, tell the owner which other files changed.
 
+## Keep it organized
+
+Each time you add or change a note, look at the notes around it too:
+
+- **Split** a note when it covers two ideas, or gets too long for one quick read (about 400 words). Give each idea its own note and connect them.
+- **Combine** notes when they say mostly the same thing. Keep one, move the useful parts into it, and remove the other.
+- **Move** a tip to the note where it fits best, and link to it. Say each thing in one place only.
+- **Group** notes in a subfolder when three or more in a topic belong together.
+
+Never lose information when you do this. Then follow "Updating a note" for every note you touched, and tell the owner what you split, combined or moved.
+
 ## Keep notes simple
 
 The owner should understand a note in one quick read.
