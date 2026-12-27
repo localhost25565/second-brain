@@ -33,6 +33,3 @@ if the user turned on reduce motion
 else
     slide the new page in
 ```
-
-## Source
-[Apple's reduced motion guide](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/reduced-motion-evaluation-criteria)
