@@ -6,6 +6,7 @@
 - [[update-checklist]]: How to keep a project's libraries and tools up to date. Use when updating a project or coming back to an old one.
 
 ## design-system
+- [[color-guides-attention]]: How to use color and light to show people where to look. Use when designing a screen, a game level or a visual effect.
 - [[dark-mode]]: How to make a dark version of an app that is easy to read. Use when choosing colors or building any screen.
 - [[give-a-design-its-own-look]]: How to make a design that fits its subject and doesn't look like every other one. Use when designing a new page, app or game screen.
 - [[less-is-more]]: Show only what people need now, in sections that are easy to scan. Use when a screen has a lot of content or options.
