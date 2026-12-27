@@ -19,6 +19,13 @@ It's faster to change a small test than a finished feature. You find out early i
 5. **Write down the answer.**
 6. **Throw it away.** Build the real version properly, using what you learned.
 
+## Build a few versions to compare
+When you don't know which design is best, build two to four versions and switch between them on the same screen. It's easier to choose when you can try them.
+
+- **Make them really different,** like a list, a grid and a map, not the same design in three colors.
+- **Use the same content in each,** so you compare only the design.
+- **Choose one and say why.** You can also take a good part from another one.
+
 ## Example
 - **Question:** is it easier to choose a date from a calendar or by typing it?
 - **Prototype:** one page with both, and nothing gets saved.

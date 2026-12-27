@@ -6,17 +6,24 @@
 - [[update-checklist]]: How to keep a project's libraries and tools up to date. Use when updating a project or coming back to an old one.
 
 ## design-system
-- [[app-animations]]: When to animate something in an app or website, and how to make it feel quick. Use before adding or changing any animation.
 - [[color-guides-attention]]: How to use color and light to show people where to look. Use when designing a screen, a game level or a visual effect.
 - [[dark-mode]]: How to make a dark version of an app that is easy to read. Use when choosing colors or building any screen.
+- [[gestures]]: How to make swiping, dragging and other touch movements feel natural. Use when people can drag, swipe or hold something.
 - [[give-a-design-its-own-look]]: How to make a design that fits its subject and doesn't look like every other one. Use when designing a new page, app or game screen.
 - [[less-is-more]]: Show only what people need now, in sections that are easy to scan. Use when a screen has a lot of content or options.
 - [[screen-states]]: Every screen that shows data needs a loading, empty, error and offline state. Use when designing or building any screen.
 - [[test-with-difficult-content]]: Try a screen with long, short, missing and huge content. Use before saying any screen is finished.
 - [[spacing]]: How much space to leave on a screen, and what to group together. Use when placing anything on a screen.
+- [[study-good-apps-first]]: How to learn from apps that already solve the same problem. Use before designing a new screen or feature.
 - [[tables]]: How to make a table that is easy to read and compare. Use when showing data in rows and columns.
 - [[ui-writing]]: How to write clear and friendly text for an app. Use when writing buttons, labels, messages or any text people see.
 - [[undo-and-confirm]]: Protect people from losing something by mistake. Use when an action deletes, replaces or sends something.
+
+### animation
+- [[app-animations]]: When to animate something in an app or website, and how to make it feel quick. Use before adding or changing any animation.
+- [[check-animations]]: How to find and fix animations that are slow, broken or not needed. Use when a project already has animations.
+- [[animate-things-together]]: How to make several things move as one. Use when more than one thing moves at the same time.
+- [[animation-names]]: The right names for common animations. Use when describing an effect to an AI or a designer.
 
 ### accessibility
 - [[reduce-motion]]: Follow the user's setting for less animation. Use when adding any animation or movement to an app, website or game.
@@ -25,6 +32,7 @@
 
 ## frontend
 - [[responsive-layout]]: How to make a screen fit any size, from phone to desktop. Use when building or changing any screen.
+- [[website-on-a-phone]]: Small fixes that make a website feel like a real phone app. Use when building a website that people open on a phone.
 - [[layout-shift]]: How to stop things on a screen from moving by themselves. Use when building or checking any screen.
 - [[forms]]: How to make a form that is quick and easy to fill in. Use when a screen asks people to type or choose something.
 - [[form-errors]]: Show form mistakes right away, next to the field. Use when building or checking any form.
