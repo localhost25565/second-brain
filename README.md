@@ -6,7 +6,7 @@ My notes and learnings as plain markdown files. I can read them, and so can any 
 README.md     this file, for me
 AGENTS.md     how an AI should use and add notes
 package.json  the start command for the viewer
-ui/           the graph viewer
+cortex/       the graph viewer, the part that sees
 cells/        everything I save, like brain cells
   index.md    one line per note
   assets/     pictures used in notes

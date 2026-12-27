@@ -74,7 +74,7 @@ The owner should understand a note in one quick read.
 
 ## Leave alone
 
-Don't change anything in `ui/` unless the owner asks for it.
+Don't change anything in `cortex/` (the graph viewer) unless the owner asks for it.
 
 ## When the index gets long
 

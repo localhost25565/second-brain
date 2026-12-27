@@ -2,6 +2,6 @@
   "name": "second-brain",
   "private": true,
   "scripts": {
-    "start": "bun ui/server.ts"
+    "start": "bun cortex/server.ts"
   }
 }
