@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second brain</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; height: 100vh; display: grid; grid-template-columns: 1fr minmax(340px, 36%); background: #14171d; color: #c9cfda; font: 16px/1.6 system-ui, sans-serif }
+  main { position: relative; min-width: 0; overflow: hidden }
+  header { position: absolute; inset: 20px 20px auto; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; pointer-events: none }
+  input { pointer-events: auto; width: 260px; padding: 9px 14px; font: inherit; color: #fff; background: #20252e; border: 1px solid #39414e; border-radius: 8px }
+  .dot { display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 50% }
+  #count { position: absolute; left: 20px; bottom: 14px; color: #98a1b0; font-size: 14px }
+  svg { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none }
+  line { stroke: #4a5464; stroke-width: 1.5 }
+  line.on { stroke: #7cc4ff; stroke-width: 2.5 }
+  .node { cursor: pointer; outline: none }
+  .node text { fill: #c3c9d4; font-size: 14px; text-anchor: middle; paint-order: stroke; stroke: #14171d; stroke-width: 5px }
+  .node.open circle, .node:focus-visible circle { stroke: #fff; stroke-width: 3 }
+  .node.open text { fill: #fff; font-weight: 700 }
+  .node.old { opacity: .5 }
+  .node.miss { opacity: .12 }
+  aside { overflow-y: auto; padding: 32px; background: #1c2129; overflow-wrap: anywhere }
+  h1 { margin: 0 0 6px; color: #fff; font-size: 27px; line-height: 1.25 }
+  h2, h3 { margin: 28px 0 6px; color: #fff; font-size: 18px }
+  h3 { font-size: 16px }
+  p, ul, ol { margin: 8px 0 } ul, ol { padding-left: 22px }
+  .meta, small { color: #98a1b0; font-size: 14px }
+  .summary { margin: 18px 0; padding: 14px 18px; background: #262d38; border-radius: 8px; color: #dce1ea }
+  code { background: #262d38; padding: 1px 5px; border-radius: 4px; font-size: .88em }
+  pre { overflow-x: auto; padding: 14px; background: #12151a; border-radius: 8px; line-height: 1.5; overflow-wrap: normal }
+  pre code { padding: 0; background: none }
+  a { color: #7cc4ff }
+  .link { margin: 10px 0 } .link small { display: block }
+  @media (max-width: 760px) { body { grid-template: 45vh 1fr / 1fr } aside { padding: 22px } }
+</style>
+<main>
+  <svg id="graph" aria-label="Graph of notes"></svg>
+  <header><input id="search" type="search" placeholder="Search notes" aria-label="Search notes"><span id="topics"></span></header>
+  <div id="count"></div>
+</main>
+<aside id="panel"></aside>
+<script>
+const $ = (id) => document.getElementById(id)
+const svg = $("graph")
+const colors = ["#7cc4ff", "#ffb86b", "#8fe0a8", "#d9a2ff", "#ff9aa8", "#f0dc7a", "#6fded6", "#b8b5ff"]
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])
+let notes = [], byId = new Map(), edges = [], color = {}, view = { x: -400, y: -300, w: 800, h: 600 }
+
+// ---------- Markdown: only what the notes use ----------
+const noteLink = (id, label) => byId.has(id) ? `<a href="#${encodeURIComponent(id)}">${label ?? esc(byId.get(id).title)}</a>` : `${label ?? esc(id)} <small>(no note yet)</small>`
+
+function inline(text) {
+  return text.split(/(`[^`]+`)/).map((part) => part.length > 2 && part[0] === "`" ? `<code>${esc(part.slice(1, -1))}</code>` :
+    esc(part)
+      .replace(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]/g, (_, id, label) => noteLink(id.trim(), label))
+      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")).join("")
+}
+
+function markdown(text) {
+  return text.split(/(```[\s\S]*?```)/).map((part) => {
+    if (part.startsWith("```")) return `<pre><code>${esc(part.replace(/^```.*\n/, "").replace(/\n?```$/, ""))}</code></pre>`
+    let html = "", list = "", para = []
+    const flush = () => { if (para.length) html += `<p>${inline(para.join(" "))}</p>`; para = [] }
+    const setList = (tag) => { if (tag !== list) html += (list && `</${list}>`) + (tag && `<${tag}>`); list = tag }
+    for (const line of part.split("\n")) {
+      const head = line.match(/^(#{1,4}) (.+)/), item = line.match(/^\s*(?:[-*]|(\d+)\.) (.+)/)
+      if (head || item || !line.trim()) flush()
+      if (head) { setList(""); const h = head[1].length > 2 ? "h3" : "h2"; html += `<${h}>${inline(head[2])}</${h}>` }
+      else if (item) { setList(item[1] ? "ol" : "ul"); html += `<li>${inline(item[2])}</li>` }
+      else if (line.trim()) { setList(""); para.push(line.trim()) }
+    }
+    flush(); setList("")
+    return html
+  }).join("")
+}
+
+// ---------- Side panel ----------
+function show() {
+  const note = byId.get(decodeURIComponent(location.hash.slice(1)))
+  for (const n of notes) n.el.classList.toggle("open", n === note)
+  for (const e of edges) e.el.classList.toggle("on", e.a === note || e.b === note)
+  if (!note) { $("panel").innerHTML = notes.length ? "<p>Click a note to read it.</p>" : "<p>No notes yet. Add a markdown file to the vault folder.</p>"; return }
+  const row = (id, why) => `<div class="link"><span class="dot" style="background:${color[byId.get(id)?.topic] ?? "#666"}"></span>${noteLink(id)}<small>${inline(why)}</small></div>`
+  const back = notes.flatMap((n) => n.links.filter((l) => l.to === note.id).map((l) => row(n.id, l.why)))
+  $("panel").innerHTML = `<h1>${esc(note.title)}</h1>
+    <div class="meta">${esc([note.topic, ...note.tags.map((t) => "#" + t)].join(" · "))}${note.reviewed ? `<br>Last reviewed ${esc(note.reviewed)}` : ""}</div>
+    ${note.summary && `<div class="summary">${inline(note.summary)}</div>`}
+    ${markdown(note.body)}
+    ${note.links.length ? "<h2>Links to</h2>" + note.links.map((l) => row(l.to, l.why)).join("") : ""}
+    ${back.length ? "<h2>Mentioned in</h2>" + back.join("") : ""}`
+  $("panel").scrollTop = 0
+}
+
+// ---------- Graph ----------
+const make = (tag, attrs, parent) => {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag)
+  for (const k in attrs) el.setAttribute(k, attrs[k])
+  return parent.appendChild(el)
+}
+
+function layout() {
+  notes.forEach((n, i) => { const r = 60 * Math.sqrt(i + 1); n.x = r * Math.cos(i * 2.4); n.y = r * Math.sin(i * 2.4) })
+  for (let step = 0; step < 300; step++) {
+    const cool = 1 - step / 300
+    for (const n of notes) { n.fx = -n.x * .02; n.fy = -n.y * .02 }
+    for (let i = 0; i < notes.length; i++) for (let j = 0; j < i; j++) {
+      const a = notes[i], b = notes[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy + 1, f = 9000 / d2 / Math.sqrt(d2)
+      a.fx += dx * f; a.fy += dy * f; b.fx -= dx * f; b.fy -= dy * f
+    }
+    for (const { a, b } of edges) {
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, f = (d - 170) * .05 / d
+      a.fx += dx * f; a.fy += dy * f; b.fx -= dx * f; b.fy -= dy * f
+    }
+    for (const n of notes) { const m = Math.hypot(n.fx, n.fy) || 1, k = Math.min(m, 30) / m * cool; n.x += n.fx * k; n.y += n.fy * k }
+  }
+}
+
+function place() {
+  for (const n of notes) n.el.setAttribute("transform", `translate(${n.x},${n.y})`)
+  for (const { a, b, el } of edges) { el.setAttribute("x1", a.x); el.setAttribute("y1", a.y); el.setAttribute("x2", b.x); el.setAttribute("y2", b.y) }
+}
+const setView = () => svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`)
+
+function fit() {
+  const xs = notes.map((n) => n.x), ys = notes.map((n) => n.y)
+  const x0 = Math.min(...xs, 0) - 150, x1 = Math.max(...xs, 0) + 150, y0 = Math.min(...ys, 0) - 110, y1 = Math.max(...ys, 0) + 90
+  const scale = Math.max((x1 - x0) / svg.clientWidth, (y1 - y0) / svg.clientHeight, .8)
+  view.w = svg.clientWidth * scale; view.h = svg.clientHeight * scale
+  view.x = (x0 + x1 - view.w) / 2; view.y = (y0 + y1 - view.h) / 2
+  setView()
+}
+
+// Drag a note to move it, drag the background to pan, scroll to zoom
+let drag = null
+svg.onpointerdown = (e) => {
+  const el = e.target.closest(".node")
+  drag = { note: notes.find((n) => n.el === el), x: e.clientX, y: e.clientY, moved: 0 }
+  svg.setPointerCapture(e.pointerId)
+}
+svg.onpointermove = (e) => {
+  if (!drag) return
+  const s = view.w / svg.clientWidth, dx = e.clientX - drag.x, dy = e.clientY - drag.y
+  drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy)
+  if (drag.note) { drag.note.x += dx * s; drag.note.y += dy * s; place() } else { view.x -= dx * s; view.y -= dy * s; setView() }
+}
+svg.onpointerup = () => { if (drag?.note && drag.moved < 5) location.hash = encodeURIComponent(drag.note.id); drag = null }
+svg.onpointercancel = () => { drag = null }
+svg.addEventListener("wheel", (e) => {
+  e.preventDefault()
+  const k = Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .003), box = svg.getBoundingClientRect()
+  const px = (e.clientX - box.x) / box.width, py = (e.clientY - box.y) / box.height
+  view.x += view.w * px * (1 - k); view.y += view.h * py * (1 - k); view.w *= k; view.h *= k
+  setView()
+}, { passive: false })
+
+$("search").oninput = (e) => {
+  const words = e.target.value.toLowerCase().split(/\s+/).filter(Boolean)
+  for (const n of notes) {
+    const text = [n.title, n.topic, n.summary, n.body, ...n.tags].join(" ").toLowerCase()
+    n.el.classList.toggle("miss", !words.every((w) => text.includes(w)))
+  }
+}
+
+async function start() {
+  notes = await (await fetch("/notes")).json()
+  byId = new Map(notes.map((n) => [n.id, n]))
+  const topics = [...new Set(notes.map((n) => n.topic))].sort()
+  topics.forEach((t, i) => { color[t] = t === "inbox" ? "#98a1b0" : colors[i % colors.length] })
+  $("topics").innerHTML = topics.map((t) => `<span style="margin-right:18px"><span class="dot" style="background:${color[t]}"></span>${esc(t)}</span>`).join("")
+
+  const seen = new Set()
+  for (const a of notes) for (const l of a.links) {
+    const b = byId.get(l.to), key = [a.id, l.to].sort().join("\n")
+    if (b && !seen.has(key)) { seen.add(key); edges.push({ a, b }) }
+  }
+  layout()
+  for (const e of edges) e.el = make("line", {}, svg)
+  const yearAgo = Date.now() - 365 * 864e5
+  for (const n of notes) {
+    const r = 12 + 3 * Math.sqrt(edges.filter((e) => e.a === n || e.b === n).length)
+    n.el = make("g", { class: "node", tabindex: 0, role: "link", "aria-label": n.title }, svg)
+    if (Date.parse(n.reviewed) < yearAgo) n.el.classList.add("old") // faded: needs a fresh look
+    make("circle", { r, fill: color[n.topic] }, n.el)
+    make("text", { y: r + 20 }, n.el).textContent = n.title
+    n.el.onkeydown = (e) => { if (e.key === "Enter") location.hash = encodeURIComponent(n.id) }
+  }
+  $("count").textContent = `${notes.length} note${notes.length === 1 ? "" : "s"}, ${edges.length} link${edges.length === 1 ? "" : "s"}`
+  place(); fit(); show()
+}
+addEventListener("hashchange", show)
+addEventListener("resize", fit)
+start().catch(() => { $("panel").textContent = "Could not load the notes. Is the server still running?" })
+</script>
+</html>
