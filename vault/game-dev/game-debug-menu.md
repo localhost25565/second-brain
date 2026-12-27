@@ -1,7 +1,7 @@
 ---
 title: Every game needs a debug menu
 tags: [testing, tools]
-reviewed: 2026-12-27
+last-edited: 2026-12-27
 summary: A hidden in-game screen for changing values and jumping to any situation. Use when starting or testing any game.
 ---
 

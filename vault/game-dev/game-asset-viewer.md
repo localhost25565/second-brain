@@ -1,7 +1,7 @@
 ---
 title: Every game needs an asset viewer
 tags: [testing, tools, art]
-reviewed: 2026-12-27
+last-edited: 2026-12-27
 summary: A screen for looking at every model, animation, sprite and sound on its own. Use when a game has art or audio to check.
 ---
 

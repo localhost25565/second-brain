@@ -22,7 +22,7 @@ Use this format:
 ---
 title: Short, clear title
 tags: [first-tag, second-tag]
-reviewed: 2026-12-27
+last-edited: 2026-12-27
 summary: What it says, and when it is useful. One line.
 ---
 
@@ -33,7 +33,7 @@ summary: What it says, and when it is useful. One line.
 ```
 
 - Name the file in lowercase with dashes, like `game-debug-menu.md`. Every file name must be unique across the vault.
-- `reviewed` is the last day the owner wrote or confirmed the note. If it is over a year old, check that tools and versions it mentions are still current.
+- `last-edited` is the day the note was last changed. Set it to today whenever you change a note. If it is over a year old, check that tools and versions the note mentions are still current.
 - Sections other than "Connected to" are up to you. Use what the idea needs.
 - Don't invent the owner's experiences or opinions.
 

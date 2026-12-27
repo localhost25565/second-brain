@@ -85,7 +85,7 @@ function show() {
   const row = (id, why) => `<div class="link"><span class="dot" style="background:${color[byId.get(id)?.topic] ?? "#666"}"></span>${noteLink(id)}<small>${inline(why)}</small></div>`
   const back = notes.flatMap((n) => n.links.filter((l) => l.to === note.id).map((l) => row(n.id, l.why)))
   $("panel").innerHTML = `<h1>${esc(note.title)}</h1>
-    <div class="meta">${esc([note.topic, ...note.tags.map((t) => "#" + t)].join(" · "))}${note.reviewed ? `<br>Last reviewed ${esc(note.reviewed)}` : ""}</div>
+    <div class="meta">${esc([note.topic, ...note.tags.map((t) => "#" + t)].join(" · "))}${note.lastEdited ? `<br>Last edited ${esc(note.lastEdited)}` : ""}</div>
     ${note.summary && `<div class="summary">${inline(note.summary)}</div>`}
     ${markdown(note.body)}
     ${note.links.length ? "<h2>Links to</h2>" + note.links.map((l) => row(l.to, l.why)).join("") : ""}
@@ -181,7 +181,7 @@ async function start() {
   for (const n of notes) {
     const r = 12 + 3 * Math.sqrt(edges.filter((e) => e.a === n || e.b === n).length)
     n.el = make("g", { class: "node", tabindex: 0, role: "link", "aria-label": n.title }, svg)
-    if (Date.parse(n.reviewed) < yearAgo) n.el.classList.add("old") // faded: needs a fresh look
+    if (Date.parse(n.lastEdited) < yearAgo) n.el.classList.add("old") // faded: needs a fresh look
     make("circle", { r, fill: color[n.topic] }, n.el)
     make("text", { y: r + 20 }, n.el).textContent = n.title
     n.el.onkeydown = (e) => { if (e.key === "Enter") location.hash = encodeURIComponent(n.id) }

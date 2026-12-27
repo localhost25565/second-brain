@@ -29,7 +29,7 @@ function parse(path: string, text: string) {
     topic: path.includes("/") ? path.split("/")[0] : "other",
     title: info.title || id,
     summary: info.summary || "",
-    reviewed: info.reviewed || "",
+    lastEdited: info["last-edited"] || "",
     tags: (info.tags ?? "").replace(/[\[\]]/g, "").split(",").map((t) => t.trim()).filter(Boolean),
     // The page lists these links itself
     body: body.replace(/\n## Connected to\n[\s\S]*?(?=\n## |$)/, "").trim(),
