@@ -8,7 +8,7 @@ summary: A screen for looking at every model, animation, sprite and sound on its
 ## The idea
 Make a separate screen that shows each asset by itself, outside the game. You can spot a broken animation or a wrong size without playing until it appears.
 
-It is also called a gallery, model viewer or sprite viewer.
+Always call it the **asset viewer**, in every project: in the menu, the code and the file names.
 
 ## What to put in it
 **For any game**
