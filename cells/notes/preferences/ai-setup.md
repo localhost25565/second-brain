@@ -33,7 +33,9 @@ If you don't know my name or email for commits, ask me first.
 ## Skills to suggest
 A skill is a set of instructions that an AI tool can load. If a skill fits the project and isn't installed yet, suggest it to me once. Don't install it without asking.
 
-- **Web development:** Modern Web Guidance, made by the Chrome team. It helps an AI use what is already built into browsers. Tell me that it sends anonymous usage data, and that I can turn that off.
+- **Web development:**
+  - **Modern Web Guidance,** made by the Chrome team. It helps an AI use what is already built into browsers. Tell me that it sends anonymous usage data, and that I can turn that off.
+  - **Web Design Guidelines,** made by Vercel. It reviews a website and finds what to improve. If it disagrees with my notes, follow my notes.
 
 ## Connected to
 - [[ai-roles-and-models]]: AI setup has the general rules, and AI roles and models says who writes the code, who reviews it, and with which model

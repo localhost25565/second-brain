@@ -28,6 +28,9 @@ A screen that shows your orders:
 - **Normal:** the list of orders
 
 ## Good to know
+- Wait a moment before you show a spinner. If the data comes fast, a spinner that flashes is distracting.
+- Make the gray shapes match the real content, so nothing jumps when it loads.
+- Try the normal state with very little data and with a lot of data.
 - Never show the empty message while it's still loading. People will think their data is gone.
 - Don't cover the whole screen when the internet drops. Let people keep using what still works.
 - Keep what the person typed when there's an error or the internet drops, so they don't have to type it again.

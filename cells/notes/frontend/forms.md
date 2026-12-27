@@ -15,18 +15,16 @@ Typing takes effort, and a confusing form makes people give up. A good form help
 1. **Ask only for what you need.** If the app already knows something, don't ask for it again.
 2. **Give every field a label.** A hint inside the field helps too, but it disappears when people start typing, so don't use only a hint.
 3. **Let people choose instead of type.** Use a list or a date picker when you can.
-4. **Fill in a good default,** like the person's country. Never do this for passwords.
+4. **Fill in a good default,** like the person's country. The app should never do this for passwords.
 5. **Show the right keyboard,** like numbers for a phone number.
 6. **Hide passwords** while people type them.
 7. **Show mistakes right away,** next to the field, not after they send the whole form.
 
-## Keep the active field in view
-The active field is the one the person is typing in. Nothing should hide it.
-
-- **When the keyboard opens:** on a phone, it can cover the lower half of the screen. Move the field above it, with its label and any error message. If the form has a button right below, keep that visible too.
-- **In a long form:** when the person goes to the next field, scroll to it by itself.
-- **When there's a mistake:** after they send the form, go to the first field that needs fixing.
-- **Fixed bars and pop-ups:** make sure a bar at the top or bottom, or a list of suggestions, doesn't cover the field.
+## Send the form
+- **Keep the button on.** Don't gray it out while some fields are still empty, because people won't know why it doesn't work. Let them press it, then show what is missing.
+- **Turn it off while sending,** so the form isn't sent twice. Keep its label, and show that it's working.
+- **Let Enter send a short form,** like a search box.
+- **Warn about unsaved changes** before people leave the page.
 
 ## Example
 A sign-up form:
@@ -41,7 +39,8 @@ Country     [ Your country  v ]
 ```
 
 ## Good to know
-- Make it clear which fields are required. You can keep the button off until they are filled in.
+- Make it clear which fields are required.
+- Let the person's device or password manager fill in names, emails, addresses and passwords.
 - Let people paste, most of all for passwords and codes.
 - Stack the fields from top to bottom, in an order that makes sense.
 

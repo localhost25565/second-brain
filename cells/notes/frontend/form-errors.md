@@ -15,7 +15,7 @@ If all the errors show up at the end, people have to go back, find each one and 
 - **After they finish the field:** for most fields, like a phone number or an email. Wait until they move to the next one, because an unfinished answer is not a mistake yet.
 - **While they type:** when something can never be right, like letters in a phone number. Also for rules they need to follow, like the length of a new password.
 - **When it's fixed:** remove the error right away, so they know it's correct.
-- **When they press the button:** check everything one more time.
+- **When they press the button:** check everything one more time, and go to the first field that needs fixing.
 
 ## How to show it
 - Put the message next to the field, not at the top of the page.

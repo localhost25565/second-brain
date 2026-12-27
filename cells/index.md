@@ -12,14 +12,19 @@
 - [[screen-states]]: Every screen that shows data needs a loading, empty, error and offline state. Use when designing or building any screen.
 - [[spacing]]: How much space to leave on a screen, and what to group together. Use when placing anything on a screen.
 - [[ui-writing]]: How to write clear and friendly text for an app. Use when writing buttons, labels, messages or any text people see.
+- [[undo-and-confirm]]: Protect people from losing something by mistake. Use when an action deletes, replaces or sends something.
 
 ### accessibility
 - [[reduce-motion]]: Follow the user's setting for less animation. Use when adding any animation or movement to an app, website or game.
+- [[keyboard-and-focus]]: Make everything work without a mouse. Use when building anything people can click, open or type in.
+- [[not-only-color-or-icons]]: Give people more than one way to understand something. Use when showing a status, an icon, a chart or a video.
 
 ## frontend
 - [[responsive-layout]]: How to make a screen fit any size, from phone to desktop. Use when building or changing any screen.
 - [[forms]]: How to make a form that is quick and easy to fill in. Use when a screen asks people to type or choose something.
 - [[form-errors]]: Show form mistakes right away, next to the field. Use when building or checking any form.
+- [[active-field-in-view]]: Never hide the field a person is typing in. Use when building any form, most of all for phones.
+- [[web-address-remembers]]: Keep what people are looking at in the web address. Use when a web page has filters, tabs, search or pages of results.
 - [[built-in-web-features]]: Use what the browser already has before adding a library. Use when building a website or choosing a web library.
 
 ## game-dev
