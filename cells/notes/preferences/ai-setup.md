@@ -33,8 +33,14 @@ The setup below is fine, because only one works at a time.
 ## Which model to use
 Always use the latest version of each.
 
-- **Implementing and reviewing:** the strongest model. With Claude, that's Opus or higher.
-- **Searching and finding files:** a lighter model, but not the cheapest. With Claude, that's Sonnet. It only finds where things are. The implementer reads the important files itself.
+- **Implementing and reviewing:** the strongest model.
+  - Claude: Opus or higher
+  - Codex: Sol or higher
+- **Searching and finding files:** a lighter model, but not the cheapest. It only finds where things are. The implementer reads the important files itself.
+  - Claude: Sonnet
+  - Codex: Terra
+
+If these names have changed, use the closest match and tell me.
 
 ## Commits made by an AI
 - **New project (started empty):** commit under my name only. Don't show that an AI made it: no AI name as the author, no "Co-authored-by" line for an AI, and no "made with AI" text.
