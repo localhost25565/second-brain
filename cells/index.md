@@ -1,6 +1,7 @@
 # Index
 
 ## design-system
+- [[dark-mode]]: How to make a dark version of an app that is easy to read. Use when choosing colors or building any screen.
 - [[screen-states]]: Every screen that shows data needs a loading, empty, error and offline state. Use when designing or building any screen.
 
 ### accessibility
