@@ -8,6 +8,9 @@ summary: Which skills an AI should suggest for each kind of project. Use when st
 ## What is a skill?
 A skill is a set of instructions that an AI tool can load. If a skill fits the project and isn't installed yet, suggest it to me once. Don't install it without asking. If a skill disagrees with my notes, follow my notes.
 
+## For any project
+- **find-skills,** made by Vercel. It helps an AI search for more skills that fit the project. When it finds one, tell me who made it, what it does and why it helps, then ask me before you install it. Anyone can publish a skill, so prefer well-known makers.
+
 ## Which skill for which project
 - **Web development:**
   - **Modern Web Guidance,** made by the Chrome team. It helps an AI use what is already built into browsers. Tell me that it sends anonymous usage data, and that I can turn that off.
