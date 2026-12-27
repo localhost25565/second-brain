@@ -2,65 +2,37 @@
 title: Every game needs an asset viewer
 tags: [testing, tools, art]
 last-edited: 2026-12-27
-summary: A screen for looking at every model, animation, sprite and sound on its own, with its file info, removed from the final build. Use when a game has art or audio to check, or is about to be published.
+summary: A screen for checking each model, animation, sprite and sound on its own. Use when a game has art or sound, or is about to be published.
 ---
 
-## The idea
-Make a separate screen that shows each asset by itself, outside the game. You can spot a broken animation or a wrong size without playing until it appears.
+## What is an asset viewer?
+A separate screen that shows the game's assets one at a time. Assets are the models, animations, images and sounds. You can spot a broken animation without playing until it appears.
 
-Always call it the **asset viewer**, in every project: in the menu, the code and the file names.
+Always call it the **asset viewer**, in every project.
 
 ## What to put in it
-**For any game**
-- A list of all assets, with search
-- Next and previous
-- A choice of background, so edges and dark parts are easy to see
-- Play buttons for sounds and effects
+Only add what the game has.
 
-**For 3D**
-- Turn, zoom and move around the model, with a button to reset the view
-- Pick an animation, then play, pause, loop, change speed and drag along its timeline
-- Turn these on or off: wireframe, skeleton, hitbox, bounding box, normals (which way each face points)
-- See each texture on its own, and how it wraps on the model (UVs)
-- Switch between detail levels (LODs), if the game uses them
-- Light direction and brightness
-- Something of known size beside it, to check scale
+- **All assets:** a list with search, and next and previous buttons
+- **3D models:** turn and zoom, and show the wireframe (the lines that make up the model)
+- **2D sprites:** zoom in, and see the full sprite sheet (all the frames in one image)
+- **Animations:** play, pause, loop and change speed
+- **Sounds:** play and stop
 
-**For 2D**
-- Zoom without blur for pixel art
-- Play a sprite animation, loop it, change its speed, step through frames
-- See the full sprite sheet with its frame lines
-- Show the hitbox and the anchor point
-- Tile an image, to check that its edges line up
+## Info to show
+- **All assets:** name, file path and file size
+- **3D models:** number of triangles, textures and animations
+- **2D sprites:** width, height and number of frames
+- **Animations and sounds:** length
 
-## Asset info to show
-Keep this in a panel beside the asset. Show only what applies.
-
-- **Every asset:** name, file path, type, file size
-- **3D model:** triangles, vertices, size in game units, materials, textures with their sizes, bones, detail levels
-- **Animation:** name, length, frame rate, whether it loops
-- **Image or sprite:** width and height, frame count, frame size, transparent or not
-- **Sound:** length, sample rate, mono or stereo
-
-Add a button to copy the file path. Highlight anything over the limits set for the project, like too many triangles or a huge texture.
-
-## How to build it
-1. Load assets with the same code the game uses. Otherwise something can look right here and wrong in the game.
-2. Fill the list from the game's own asset list or folder, so new assets show up by themselves.
-3. Start with the list, the view, the loop button, and the name and path. Add the rest when needed.
-4. If an asset fails to load, show its name and the error, not a blank screen.
+## How to add it
+1. Start with the list, the view and the loop button. Add the rest when you need it.
+2. Load the assets the same way the game does, so they look the same in both.
+3. Fill the list automatically, so new assets show up by themselves.
+4. If an asset is broken, show its name and the error.
 
 ## Remove it before publishing
-**Important:** the final build must not contain the asset viewer. Take it out the same way as the debug controls: see "Remove them before publishing" in [[game-debug-controls]].
-
-Remove only the viewer and anything made just for it, like test backgrounds. The game still needs its own assets.
-
-## Done when
-- Every asset in the game can be found and viewed
-- Every animation can be played and looped
-- Each asset shows its name, path, size and main numbers
-- A new asset appears without changing the viewer
-- The final build has no asset viewer in it
+**Important:** the final build must not have the asset viewer. Remove it the same way as the [[game-debug-controls]]. Keep the assets themselves, because the game needs them.
 
 ## Connected to
-- [[game-debug-controls]]: open the viewer from a button there, and remove both before publishing
+- [[game-debug-controls]]: open the asset viewer from a button there

@@ -1,8 +1,8 @@
 # Index
 
 ## game-dev
-- [[game-debug-controls]]: A hidden in-game pop-up or screen for changing values and jumping to any situation, removed from the final build. Use when starting, testing or publishing any game.
-- [[game-asset-viewer]]: A screen for looking at every model, animation, sprite and sound on its own, with its file info, removed from the final build. Use when a game has art or audio to check, or is about to be published.
+- [[game-debug-controls]]: Controls that change the game while it runs, so it's easy to test. Use when building, testing or publishing a game.
+- [[game-asset-viewer]]: A screen for checking each model, animation, sprite and sound on its own. Use when a game has art or sound, or is about to be published.
 
 ## programming
 - [[variables]]: What a variable is and why it matters.
