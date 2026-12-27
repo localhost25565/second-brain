@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Second brain</title>
+<link rel="icon" href="data:,">
 <style>
   * { box-sizing: border-box }
   body { margin: 0; height: 100vh; display: grid; grid-template-columns: 1fr minmax(340px, 36%); background: #14171d; color: #c9cfda; font: 16px/1.6 system-ui, sans-serif }
@@ -10,6 +11,7 @@
   header { position: absolute; inset: 20px 20px auto; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; pointer-events: none }
   input { pointer-events: auto; width: 260px; padding: 9px 14px; font: inherit; color: #fff; background: #20252e; border: 1px solid #39414e; border-radius: 8px }
   .dot { display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 50% }
+  .topic { display: inline-block; margin-right: 18px; white-space: nowrap }
   #count { position: absolute; left: 20px; bottom: 14px; color: #98a1b0; font-size: 14px }
   #graph { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none }
   #graph line { stroke: #4a5464; stroke-width: 1.5 }
@@ -19,7 +21,7 @@
   #graph .node.open circle, #graph .node:focus-visible circle { stroke: #fff; stroke-width: 3 }
   #graph .node.open text { fill: #fff; font-weight: 700 }
   #graph .node.old { opacity: .5 }
-  #graph .node.miss { opacity: .12 }
+  #graph .miss { opacity: .12 }
   aside { overflow-y: auto; padding: 32px; background: #1c2129; overflow-wrap: anywhere }
   h1 { margin: 0 0 6px; color: #fff; font-size: 27px; line-height: 1.25 }
   h2, h3 { margin: 28px 0 6px; color: #fff; font-size: 18px }
@@ -34,7 +36,7 @@
   .diagram { overflow-x: auto; margin: 12px 0; padding: 14px; background: #12151a; border-radius: 8px } .diagram svg { height: auto }
   a { color: #7cc4ff }
   .link { margin: 10px 0 } .link small { display: block }
-  @media (max-width: 760px) { body { grid-template: 45vh 1fr / 1fr } aside { padding: 22px } }
+  @media (max-width: 760px) { header { inset: 12px 12px auto; gap: 6px } .topic { font-size: 13px; margin-right: 10px } .topic .dot { width: 9px; height: 9px; margin-right: 5px } body { grid-template: 45vh 1fr / 1fr } aside { padding: 22px } }
 </style>
 <main>
   <svg id="graph" aria-label="Graph of notes"></svg>
@@ -50,22 +52,27 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">"
 let notes = [], byId = new Map(), edges = [], color = {}, view = { x: -400, y: -300, w: 800, h: 600 }
 
 // ---------- Markdown: only what the notes use ----------
-const noteLink = (id, label) => byId.has(id) ? `<a href="#${encodeURIComponent(id)}">${label ?? esc(byId.get(id).title)}</a>` : `${label ?? esc(id)} <small>(no note yet)</small>`
+const noteLink = (id, label) => byId.has(id) ? `<a href="#${encodeURIComponent(id)}">${esc(label ?? byId.get(id).title)}</a>` : `${esc(label ?? id)} <small>(no note yet)</small>`
 
 // Image paths are relative to the note, so they work on GitHub too
 let openNote = null
 const image = (alt, src) => {
-  const url = /^https?:/.test(src) ? src : new URL(src, `${location.origin}/files/${openNote.path}`).pathname
-  return `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${alt}"></a>`
+  const url = esc(/^https?:/.test(src) ? src : new URL(src, `${location.origin}/files/${openNote.path}`).pathname)
+  return `<a href="${url}" target="_blank" rel="noopener"><img src="${url}" alt="${esc(alt)}"></a>`
 }
 
+// Finished pieces of HTML are set aside, so the later steps can't change them
 function inline(text) {
-  return text.split(/(`[^`]+`)/).map((part) => part.length > 2 && part[0] === "`" ? `<code>${esc(part.slice(1, -1))}</code>` :
-    esc(part)
-      .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) => image(alt, src))
-      .replace(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]/g, (_, id, label) => noteLink(id.trim(), label))
-      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
-      .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")).join("")
+  const done = []
+  const keep = (html) => `\u0000${done.push(html) - 1}\u0000`
+  let html = esc(text.replaceAll("\u0000", "")
+    .replace(/`([^`]+)`/g, (_, code) => keep(`<code>${esc(code)}</code>`))
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) => keep(image(alt, src)))
+    .replace(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]+))?\]\]/g, (_, id, label) => keep(noteLink(id.trim(), label)))
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, (_, label, url) => keep(`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}</a>`)))
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+  while (html.includes("\u0000")) html = html.replace(/\u0000(\d+)\u0000/g, (_, i) => done[i])
+  return html
 }
 
 function markdown(text) {
@@ -104,6 +111,7 @@ async function drawDiagrams() {
   for (const box of document.querySelectorAll(".diagram")) {
     try {
       await loadMermaid()
+      if (!box.isConnected) return // another note was opened while loading
       box.innerHTML = (await mermaid.render(`diagram-${diagramCount++}`, box.textContent)).svg
     } catch (error) {
       // Keep the text readable and say what went wrong
@@ -115,8 +123,12 @@ async function drawDiagrams() {
 }
 
 // ---------- Side panel ----------
+function openId() {
+  try { return decodeURIComponent(location.hash.slice(1)) } catch { return "" }
+}
+
 function show() {
-  const note = byId.get(decodeURIComponent(location.hash.slice(1)))
+  const note = byId.get(openId())
   for (const n of notes) n.el.classList.toggle("open", n === note)
   for (const e of edges) e.el.classList.toggle("on", e.a === note || e.b === note)
   if (!note) { $("panel").innerHTML = notes.length ? "<p>Click a note to read it.</p>" : "<p>No notes yet. Add a markdown file to cells/notes.</p>"; return }
@@ -155,6 +167,18 @@ function layout() {
     }
     for (const n of notes) { const m = Math.hypot(n.fx, n.fy) || 1, k = Math.min(m, 30) / m * cool; n.x += n.fx * k; n.y += n.fy * k }
   }
+  // Push notes apart until no dot or name covers another
+  for (let step = 0, moved = true; moved && step < 500; step++) {
+    moved = false
+    for (let i = 0; i < notes.length; i++) for (let j = 0; j < i; j++) {
+      const a = notes[i], b = notes[j], dx = a.x - b.x, dy = (a.y + a.mid) - (b.y + b.mid)
+      const ox = (a.w + b.w) / 2 + 14 - Math.abs(dx), oy = (a.h + b.h) / 2 + 10 - Math.abs(dy)
+      if (ox <= 0 || oy <= 0) continue
+      moved = true
+      if (ox < oy) { const p = (ox / 2 + .5) * (dx < 0 ? -1 : 1); a.x += p; b.x -= p }
+      else { const p = (oy / 2 + .5) * (dy < 0 ? -1 : 1); a.y += p; b.y -= p }
+    }
+  }
 }
 
 function place() {
@@ -164,32 +188,51 @@ function place() {
 const setView = () => svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`)
 
 function fit() {
-  const xs = notes.map((n) => n.x), ys = notes.map((n) => n.y)
-  const x0 = Math.min(...xs, 0) - 150, x1 = Math.max(...xs, 0) + 150, y0 = Math.min(...ys, 0) - 110, y1 = Math.max(...ys, 0) + 90
-  const scale = Math.max((x1 - x0) / svg.clientWidth, (y1 - y0) / svg.clientHeight, .8)
-  view.w = svg.clientWidth * scale; view.h = svg.clientHeight * scale
-  view.x = (x0 + x1 - view.w) / 2; view.y = (y0 + y1 - view.h) / 2
+  const x0 = Math.min(0, ...notes.map((n) => n.x - n.w / 2)), x1 = Math.max(0, ...notes.map((n) => n.x + n.w / 2))
+  const y0 = Math.min(0, ...notes.map((n) => n.y + n.mid - n.h / 2)), y1 = Math.max(0, ...notes.map((n) => n.y + n.mid + n.h / 2))
+  // Leave room for the search box and topics at the top, and the note count at the bottom
+  const width = svg.clientWidth, height = svg.clientHeight, top = document.querySelector("header").getBoundingClientRect().bottom + 12, bottom = 44
+  const scale = Math.max((x1 - x0) / (width - 40), (y1 - y0) / Math.max(height - top - bottom, 80), .8)
+  view.w = width * scale; view.h = height * scale
+  view.x = (x0 + x1 - view.w) / 2; view.y = (y0 + y1) / 2 - (top + (height - top - bottom) / 2) * scale
   setView()
+}
+
+// Keep the same place and zoom when the window changes size
+let size = null
+function resize() {
+  const w = svg.clientWidth, h = svg.clientHeight
+  if (!w || !h) return
+  if (!size) fit()
+  else {
+    const scale = view.w / size.w, cx = view.x + view.w / 2, cy = view.y + view.h / 2
+    view.w = w * scale; view.h = h * scale; view.x = cx - view.w / 2; view.y = cy - view.h / 2
+    setView()
+  }
+  size = { w, h }
 }
 
 // Drag a note to move it, drag the background to pan, scroll to zoom
 let drag = null
 svg.onpointerdown = (e) => {
+  if (drag || e.button) return // one finger or the main button only
   const el = e.target.closest(".node")
-  drag = { note: notes.find((n) => n.el === el), x: e.clientX, y: e.clientY, moved: 0 }
+  drag = { id: e.pointerId, note: notes.find((n) => n.el === el), x: e.clientX, y: e.clientY, moved: 0 }
   svg.setPointerCapture(e.pointerId)
 }
 svg.onpointermove = (e) => {
-  if (!drag) return
+  if (drag?.id !== e.pointerId) return
   const s = view.w / svg.clientWidth, dx = e.clientX - drag.x, dy = e.clientY - drag.y
   drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy)
   if (drag.note) { drag.note.x += dx * s; drag.note.y += dy * s; place() } else { view.x -= dx * s; view.y -= dy * s; setView() }
 }
-svg.onpointerup = () => { if (drag?.note && drag.moved < 5) location.hash = encodeURIComponent(drag.note.id); drag = null }
-svg.onpointercancel = () => { drag = null }
+svg.onpointerup = (e) => { if (drag?.id !== e.pointerId) return; if (drag.note && drag.moved < 5) location.hash = encodeURIComponent(drag.note.id); drag = null }
+svg.onpointercancel = (e) => { if (drag?.id === e.pointerId) drag = null }
 svg.addEventListener("wheel", (e) => {
   e.preventDefault()
-  const k = Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .003), box = svg.getBoundingClientRect()
+  let k = Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .003)
+  k = Math.max(150, Math.min(20000, view.w * k)) / view.w // how far you can zoom in and out
+  const box = svg.getBoundingClientRect()
   const px = (e.clientX - box.x) / box.width, py = (e.clientY - box.y) / box.height
   view.x += view.w * px * (1 - k); view.y += view.h * py * (1 - k); view.w *= k; view.h *= k
   setView()
@@ -201,6 +244,7 @@ $("search").oninput = (e) => {
     const text = [n.title, n.topic, ...n.subfolders, n.summary, n.body, ...n.tags].join(" ").toLowerCase()
     n.el.classList.toggle("miss", !words.every((w) => text.includes(w)))
   }
+  for (const { a, b, el } of edges) el.classList.toggle("miss", [a, b].some((n) => n.el.classList.contains("miss")))
 }
 
 async function start() {
@@ -208,14 +252,13 @@ async function start() {
   byId = new Map(notes.map((n) => [n.id, n]))
   const topics = [...new Set(notes.map((n) => n.topic))].sort()
   topics.forEach((t, i) => { color[t] = t === "sandbox" ? "#98a1b0" : colors[i % colors.length] })
-  $("topics").innerHTML = topics.map((t) => `<span style="margin-right:18px"><span class="dot" style="background:${color[t]}"></span>${esc(t)}</span>`).join("")
+  $("topics").innerHTML = topics.map((t) => `<span class="topic"><span class="dot" style="background:${color[t]}"></span>${esc(t)}</span>`).join("")
 
   const seen = new Set()
   for (const a of notes) for (const l of a.links) {
     const b = byId.get(l.to), key = [a.id, l.to].sort().join("\n")
     if (b && !seen.has(key)) { seen.add(key); edges.push({ a, b }) }
   }
-  layout()
   for (const e of edges) e.el = make("line", {}, svg)
   const yearAgo = Date.now() - 365 * 864e5
   for (const n of notes) {
@@ -227,10 +270,11 @@ async function start() {
     n.el.onkeydown = (e) => { if (e.key === "Enter") location.hash = encodeURIComponent(n.id) }
   }
   $("count").textContent = `${notes.length} note${notes.length === 1 ? "" : "s"}, ${edges.length} link${edges.length === 1 ? "" : "s"}`
-  place(); fit(); show()
+  for (const n of notes) { const box = n.el.getBBox(); n.w = box.width; n.h = box.height; n.mid = box.y + box.height / 2 }
+  layout(); place(); resize(); show()
 }
 addEventListener("hashchange", show)
-addEventListener("resize", fit)
+addEventListener("resize", resize)
 start().catch(() => { $("panel").textContent = "Could not load the notes. Is the server still running?" })
 </script>
 </html>

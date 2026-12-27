@@ -12,7 +12,7 @@ function parse(path: string, text: string) {
   const info: Record<string, string> = {};
   for (const line of head?.[1].split("\n") ?? []) {
     const at = line.indexOf(":");
-    if (at > 0) info[line.slice(0, at).trim()] = line.slice(at + 1).trim();
+    if (at > 0) info[line.slice(0, at).trim()] = line.slice(at + 1).trim().replace(/^(["'])(.*)\1$/, "$2");
   }
   const body = head ? text.slice(head[0].length) : text;
   const id = basename(path, ".md");
@@ -59,12 +59,27 @@ async function readImage(pathname: string) {
   return (await file.exists()) ? new Response(file, { headers: { "Content-Security-Policy": "sandbox" } }) : null;
 }
 
+// The page can only load its own files, images and Mermaid, and can't send notes anywhere
+const pageRules = [
+  "default-src 'none'",
+  "script-src 'unsafe-inline' https://cdn.jsdelivr.net/npm/mermaid@13.0.0/",
+  "style-src 'unsafe-inline'",
+  "img-src 'self' data: https:",
+  "font-src data:",
+  "connect-src 'self'",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "frame-ancestors 'none'",
+].join("; ");
+
 const server = Bun.serve({
   hostname: "127.0.0.1", // only this computer can open it
   port: Number(process.env.PORT ?? 4321),
   async fetch(request) {
-    const { pathname } = new URL(request.url);
-    if (pathname === "/") return new Response(Bun.file(join(import.meta.dir, "index.html")));
+    const { pathname, hostname } = new URL(request.url);
+    // Stops other websites from reading the notes through this server
+    if (hostname !== "localhost" && hostname !== "127.0.0.1") return new Response("Not allowed", { status: 403 });
+    if (pathname === "/") return new Response(Bun.file(join(import.meta.dir, "index.html")), { headers: { "Content-Security-Policy": pageRules, "Referrer-Policy": "no-referrer" } });
     if (pathname === "/notes") return Response.json(await readNotes());
     if (pathname.startsWith("/files/")) return (await readImage(pathname)) ?? new Response("Not found", { status: 404 });
     return new Response("Not found", { status: 404 });
