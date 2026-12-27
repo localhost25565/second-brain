@@ -13,7 +13,9 @@ The input type tells the browser what kind of answer a field needs, like an emai
 - **The browser can help,** like showing a calendar or checking an email.
 - **Devices can fill it in,** so people type less.
 
-## Which type to use
+## Examples of types
+These are the common ones, not the full list. Check MDN for the rest.
+
 **Typing**
 - `text`: names and other short answers
 - `email`: an email address

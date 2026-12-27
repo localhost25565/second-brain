@@ -14,8 +14,8 @@ Semantic HTML means using tags that say what something is, like `<button>` for a
 - **Search engines and AIs** understand the page better.
 - **The code is easier to read.**
 
-## Which tag to use
-HTML has a tag for most things. Before you use a `<div>` or `<span>`, look for one that fits. These are the useful ones, but there are more, so check the full list on MDN too.
+## Examples of tags
+HTML has a tag for most things. **These are only examples, not the full list.** Before you use a `<div>` or `<span>`, look for a tag that fits. If you don't see one here, check the full list on MDN.
 
 **Parts of the page**
 - `<header>`, `<footer>`: the top and bottom part
@@ -36,7 +36,6 @@ HTML has a tag for most things. Before you use a `<div>` or `<span>`, look for o
 - `<label>`: the name of a field
 - `<fieldset>` and `<legend>`: a group of fields and its title
 - `<select>`: choose from a list
-- `<datalist>`: suggestions while people type
 - `<output>`: a result that changes, like a total
 
 **Showing a value**
@@ -50,11 +49,8 @@ HTML has a tag for most things. Before you use a `<div>` or `<span>`, look for o
 - `<dl>`: names with their details, like "Size: Large"
 - `<table>`: data in rows and columns, not for layout. Use `<caption>` for its title and `<th>` for headers.
 - `<figure>` and `<figcaption>`: an image and its caption
-- `<blockquote>`: a quote
 - `<strong>`: important. `<em>`: said with emphasis. `<mark>`: highlighted.
-- `<del>` and `<ins>`: removed and added text
 - `<code>`: code. `<kbd>`: a key to press.
-- `<address>`: contact details
 
 ## Example
 **Not good:** it looks like a button, but it doesn't work with the keyboard.
