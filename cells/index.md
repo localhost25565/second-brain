@@ -21,7 +21,7 @@
 
 ## preferences
 - [[preferred-tools]]: The tools to pick by default. Use when starting a project, writing code or choosing a library.
-- [[project-defaults]]: Rules that every new project starts with. Use when starting a project or writing any text or code for one.
+- [[project-defaults]]: Rules that every new project starts with. Use when starting a project, writing any text or code for one, or committing.
 
 ## programming
 - [[variables]]: What a variable is and why it matters.
