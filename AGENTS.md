@@ -32,7 +32,7 @@ summary: What it says, and when it is useful. One line.
 - [[other-note]]: why the two are connected
 ```
 
-- Name the file in lowercase with dashes, like `game-debug-menu.md`. Every file name must be unique across the vault.
+- Name the file in lowercase with dashes, like `game-debug-controls.md`. Every file name must be unique across the vault.
 - `last-edited` is the day the note was last changed. Set it to today whenever you change a note. If it is over a year old, check that tools and versions the note mentions are still current.
 - Sections other than "Connected to" are up to you. Use what the idea needs.
 - Don't invent the owner's experiences or opinions.

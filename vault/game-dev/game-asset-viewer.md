@@ -43,4 +43,4 @@ Always call it the **asset viewer**, in every project: in the menu, the code and
 - A new asset appears without changing the viewer
 
 ## Connected to
-- [[game-debug-menu]]: open the viewer from a button in the debug menu
+- [[game-debug-controls]]: open the viewer from a button in the debug controls
