@@ -21,6 +21,7 @@ Give it to me as one message that I can paste into the new session.
 
 **Always include:**
 
+- **Name:** a short, clear name for the new session, like "Fix login bug"
 - **Goal:** what we want in the end
 - **Next:** the very next step
 
@@ -32,6 +33,7 @@ Give it to me as one message that I can paste into the new session.
 - **Problems:** if something is still broken or not sure
 - **Decisions:** if we chose something, and why
 - **Files:** if some files are important or changed
+- **Use:** if some notes or skills will help with the next step
 
 This is a guide, not a form to fill in. Don't add a part just to fill it, and don't make anything up. If something important doesn't fit here, add it anyway.
 
@@ -41,13 +43,16 @@ When compacting, keep these same things.
 A small task, where nothing failed and nothing is broken:
 
 ```
+Name:  Add forgot password
 Goal:  a login page for the shop
 Done:  the form works on phone and desktop
 Rules: keep the button on
+Use:   the Forms note
 Next:  add the "Forgot password" link
 ```
 
 ## Good to know
+- Don't copy what is already written down, like a plan, a commit or a file. Say where it is instead.
 - The new session knows nothing, so don't write "as we said before".
 - Be exact. Use real file names and the real error message.
 - Say what you checked, and what you only think is true.
