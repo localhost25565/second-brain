@@ -6,7 +6,7 @@ summary: How an AI should turn my corrections into notes, so I don't have to rep
 ---
 
 ## What does it mean?
-When I correct your work, it shows what I like. Save it as a note, so the next AI knows it too. It's like a barber who remembers how you like your hair.
+When I correct your work, it shows what I like. Suggest saving it as a note, so the next AI knows it too. It's like a barber who remembers how you like your hair.
 
 ## Why it's important
 Without a note, the next session makes the same mistake, and I have to explain it again.

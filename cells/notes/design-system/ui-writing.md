@@ -34,7 +34,7 @@ Try to have only one main button on each screen. If everything stands out, nothi
 - **Button:** "Save changes", not "OK"
 - **Link:** "Read the return policy", not "Click here"
 - **Label:** "Email", not "User identifier"
-- **Question:** "Delete this photo?" with "Delete" and "Cancel", not "Are you sure?" with "Yes" and "No"
+- **Question:** "Delete your account?" with "Delete account" and "Cancel", not "Are you sure?" with "Yes" and "No"
 
 ## Good to know
 - Don't use "we" in messages. It's not clear who "we" is. Say "Unable to load orders", not "We couldn't load your orders".

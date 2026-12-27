@@ -33,7 +33,7 @@ Use content that could be real. A name with 5,000 letters doesn't prove much.
 - text that goes outside its box, or covers something else
 - a button pushed off the screen
 - a photo that is stretched or squeezed
-- an empty space or a lonely dash where something is missing
+- an empty space where something is missing, like a line with no last name. In a table, a dash is fine.
 
 ## Example
 A list of team members looks fine with "Ana Cruz". With "Maria Alexandra Montgomery-Villanueva", the name pushes the "Remove" button off the screen. The fix: let the name use two lines, and keep the button's size.

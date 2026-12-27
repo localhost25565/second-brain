@@ -34,7 +34,7 @@ A page for a small bakery:
 - **Its own look:** colors taken from the bread and the shop, one big photo of today's bread, and a simple list of prices
 
 ## Good to know
-- If the owner already has a brand or style, follow it.
+- If I already have a brand or style for the project, follow it.
 - A special look must still be easy to read and use.
 
 ## Connected to
