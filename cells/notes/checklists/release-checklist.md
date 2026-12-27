@@ -10,7 +10,7 @@ summary: What to do before publishing. Use when a project is about to be release
 2. **Important: remove test data and secrets.** Secrets are things like passwords and private keys. If a secret was ever saved in version control, replace it with a new one, because it stays in the history.
 3. **Test every screen state,** including offline.
 4. **Check how it looks:** dark mode, bigger text and contrast.
-5. **Raise the version number,** like from 1.0 to 1.1.
+5. **Bump the version number.** Use a proper version convention, which is a set of rules for which number to change and when.
 
 ## Connected to
 - [[screen-states]]: the release checklist asks you to test every screen state
