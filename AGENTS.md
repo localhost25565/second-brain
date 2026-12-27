@@ -9,6 +9,21 @@ This folder holds the owner's notes, in `cells/` (like brain cells). Treat them 
 3. Follow what they say. If a note doesn't suit the project, say so before going another way.
 4. To find notes that point to the one you opened, search `cells/` for `[[its-file-name`.
 
+## Suggesting a note during a project
+
+When you work on another project with the owner, watch for things worth keeping:
+
+- the owner learned something new
+- the owner made a decision, and why
+- a hard problem was solved, and what fixed it
+- the owner corrected you, or said how they like something done
+
+Suggest it when the task is done, not in the middle. Say in one or two lines what you would save, and whether it is a new note or goes into an existing one.
+
+- **Always ask first.** Save it only if the owner says yes. If they say no, don't suggest the same thing again.
+- **Suggest only what is useful in other projects too.** Skip small or one-time things, and anything a note already says.
+- **Keep private things out,** like passwords, keys and client details.
+
 ## Saving a note
 
 1. Check the index first, and decide where it belongs:
