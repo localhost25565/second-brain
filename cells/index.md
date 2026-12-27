@@ -21,6 +21,7 @@
 
 ## frontend
 - [[responsive-layout]]: How to make a screen fit any size, from phone to desktop. Use when building or changing any screen.
+- [[layout-shift]]: How to stop things from moving while a screen loads. Use when building or checking any screen that loads images, data or fonts.
 - [[forms]]: How to make a form that is quick and easy to fill in. Use when a screen asks people to type or choose something.
 - [[form-errors]]: Show form mistakes right away, next to the field. Use when building or checking any form.
 - [[active-field-in-view]]: Never hide the field a person is typing in. Use when building any form, most of all for phones.
