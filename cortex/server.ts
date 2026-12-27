@@ -18,7 +18,7 @@ function parse(path: string, text: string) {
   const id = basename(path, ".md");
 
   // Links inside code are examples, so skip them
-  const prose = body.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
+  const prose = body.replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, (code) => (code.includes("[[") ? "" : code));
   const links = new Map<string, string>();
   for (const [, name, why] of prose.matchAll(linkPattern)) {
     const to = name.trim();
