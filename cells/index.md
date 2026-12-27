@@ -17,6 +17,7 @@
 
 ## programming
 - [[variables]]: What a variable is and why it matters.
+- [[functions]]: What a function is and why it matters.
 
 ### flow-control
 - [[if-statement]]: What an if statement is and why it matters.
