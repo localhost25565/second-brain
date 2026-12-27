@@ -10,7 +10,7 @@ summary: What to do before writing code for a new project. Use when starting any
 2. **Choose what to build first.** Start with the few things it can't work without. The rest can wait.
 3. **Pick the tools the project needs.** Choose them after the plan, not before.
 4. **Set up Git,** so every change is saved and you can go back.
-5. **Add a README.** Say what the project is and how to run it.
+5. **Add a simple README.** Only say what the project is and how to run it. It's not the documentation. If you need to explain more, put it in a separate file or a wiki, and link to it from the README.
 
 ## Connected to
 - [[release-checklist]]: the project checklist is for the start of a project, and the release checklist is for the end
