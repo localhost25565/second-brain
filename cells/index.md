@@ -7,6 +7,7 @@
 
 ## design-system
 - [[dark-mode]]: How to make a dark version of an app that is easy to read. Use when choosing colors or building any screen.
+- [[give-a-design-its-own-look]]: How to make a design that fits its subject and doesn't look like every other one. Use when designing a new page, app or game screen.
 - [[less-is-more]]: Show only what people need now, in sections that are easy to scan. Use when a screen has a lot of content or options.
 - [[screen-states]]: Every screen that shows data needs a loading, empty, error and offline state. Use when designing or building any screen.
 - [[spacing]]: How much space to leave on a screen, and what to group together. Use when placing anything on a screen.

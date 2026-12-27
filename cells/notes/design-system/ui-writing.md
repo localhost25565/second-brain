@@ -15,7 +15,7 @@ People read quickly and often just scan. If the words are confusing, they stop, 
 1. **Say what a button does.** Start with an action word, so people know what will happen when they tap it.
 2. **Use everyday words.** Write the way you would say it to a person, and avoid technical words.
 3. **Keep it short.** If you can remove a word and it's still clear, remove it.
-4. **Use the same word for the same thing.** Don't say "cart" on one screen and "bag" on another.
+4. **Use the same word for the same thing.** Don't say "cart" on one screen and "bag" on another. If the button says "Publish", the message after it says "Published".
 5. **Match the moment.** Be friendly when something goes well, and calm and direct when something goes wrong.
 
 ## Write clear main buttons
