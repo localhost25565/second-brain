@@ -8,7 +8,7 @@ AGENTS.md     how an AI should use and add notes
 ui/           the graph viewer
 vault/        the notes
   index.md    one line per note
-  inbox/      raw notes, not sorted yet
+  sandbox/    raw notes, not sorted yet
   game-dev/   one folder per topic
 ```
 
@@ -34,4 +34,4 @@ To save something new, open the AI in this folder and say:
 
 ## Add a note by hand
 
-Drop a markdown file in `vault/inbox/`. It doesn't need any special format. Sort it later, or ask an AI to.
+Drop a markdown file in `vault/sandbox/`. It doesn't need any special format. Sort it later, or ask an AI to.

@@ -12,7 +12,7 @@ This folder holds the owner's notes. Treat them as how the owner likes things do
 ## Saving a note
 
 1. Check the index first. If a note on the same idea exists, update it instead.
-2. Put the file in the topic folder that fits, or `vault/inbox/` if unsure. Make a new topic folder only when nothing fits.
+2. Put the file in the topic folder that fits, or `vault/sandbox/` if unsure. Make a new topic folder only when nothing fits.
 3. Keep it to one idea, in short, plain words.
 4. Add its line to `vault/index.md`.
 

@@ -167,7 +167,7 @@ async function start() {
   notes = await (await fetch("/notes")).json()
   byId = new Map(notes.map((n) => [n.id, n]))
   const topics = [...new Set(notes.map((n) => n.topic))].sort()
-  topics.forEach((t, i) => { color[t] = t === "inbox" ? "#98a1b0" : colors[i % colors.length] })
+  topics.forEach((t, i) => { color[t] = t === "sandbox" ? "#98a1b0" : colors[i % colors.length] })
   $("topics").innerHTML = topics.map((t) => `<span style="margin-right:18px"><span class="dot" style="background:${color[t]}"></span>${esc(t)}</span>`).join("")
 
   const seen = new Set()
