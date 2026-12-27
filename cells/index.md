@@ -52,6 +52,7 @@
 - [[prototypes]]: How to try an idea quickly before building it for real. Use when it isn't clear how something should look, feel or work.
 
 ### code-quality
+- [[write-less-code]]: How to solve a problem with the least new code. Use before writing or reviewing any code.
 - [[writing-tests]]: How to write tests that catch real problems. Use when adding a feature or fixing a bug.
 - [[fixing-bugs]]: How to find the real cause of a bug before changing code. Use when something is broken, slow or acts strangely.
 - [[improving-code-architecture]]: How to find messy parts of a project and improve them safely. Use when code gets hard to change, or when I ask to improve a project.

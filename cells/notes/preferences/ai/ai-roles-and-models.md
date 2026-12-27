@@ -9,7 +9,7 @@ summary: Who writes the code, who reviews it, and which AI model to use. Use bef
 1. **The implementer is the main session.** It writes the code and the tests, and doesn't review its own work.
 2. **When it's done, it starts one reviewer** in a separate session. Give the reviewer only the task and the changes, not the reasons behind them, so it looks with fresh eyes.
 3. **The reviewer runs the tests and checks two things:**
-   - **Does it do what I asked?** Look for bugs, missing parts, and extra things I didn't ask for. Check that the tests cover what people really do.
+   - **Does it do what I asked?** Look for bugs, missing parts, extra things I didn't ask for, and code that isn't needed. Check that the tests cover what people really do.
    - **Does it follow the rules?** Compare it with the project's rules and my notes.
 4. **The reviewer only reports.** It keeps the two answers separate, and never changes anything.
 5. **The implementer fixes what was found,** then the reviewer checks one more time. If it's still not right, stop and ask me.
