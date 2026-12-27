@@ -28,6 +28,7 @@
 
 ## preferences
 - [[ai-setup]]: How I want an AI to work with me. Use at the start of every task, in any project, and before committing.
+- [[ai-roles-and-models]]: Who writes the code, who reviews it, and which AI model to use. Use before writing or reviewing code.
 - [[preferred-tools]]: The tools to pick by default. Use when starting a project, writing code or choosing a library.
 - [[project-defaults]]: Rules that every new project starts with. Use when starting a project or writing any text or code for one.
 
