@@ -8,6 +8,7 @@
 ## design-system
 - [[color-guides-attention]]: How to use color and light to show people where to look. Use when designing a screen, a game level or a visual effect.
 - [[dark-mode]]: How to make a dark version of an app that is easy to read. Use when choosing colors or building any screen.
+- [[dont-trick-people]]: Design tricks to never use, and what to do instead. Use when designing anything that asks people to pay, sign up, agree or cancel.
 - [[gestures]]: How to make swiping, dragging and other touch movements feel natural. Use when people can drag, swipe or hold something.
 - [[give-a-design-its-own-look]]: How to make a design that fits its subject and doesn't look like every other one. Use when designing a new page, app or game screen.
 - [[less-is-more]]: Show only what people need now, in sections that are easy to scan. Use when a screen has a lot of content or options.
