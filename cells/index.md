@@ -45,6 +45,9 @@
 - [[variables]]: What a variable is and why it matters.
 - [[functions]]: What a function is and why it matters.
 - [[naming-conventions]]: How to name things in code. Use when writing or reviewing code in any language.
+- [[writing-tests]]: How to write tests that catch real problems. Use when adding a feature or fixing a bug.
+- [[fixing-bugs]]: How to find the real cause of a bug before changing code. Use when something is broken, slow or acts strangely.
+- [[prototypes]]: How to try an idea quickly before building it for real. Use when it isn't clear how something should look, feel or work.
 
 ### flow-control
 - [[if-statement]]: What an if statement is and why it matters.
