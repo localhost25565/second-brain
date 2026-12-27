@@ -1,7 +1,7 @@
 # Index
 
 ## design-system
-- [[screen-states]]: Every screen that shows data needs a loading, empty and error state. Use when designing or building any screen.
+- [[screen-states]]: Every screen that shows data needs a loading, empty, error and offline state. Use when designing or building any screen.
 
 ### accessibility
 - [[reduce-motion]]: Follow the user's setting for less animation. Use when adding any animation or movement to an app, website or game.
