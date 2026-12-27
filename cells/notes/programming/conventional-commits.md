@@ -50,7 +50,7 @@ feat!: remove the old settings page
 
 ## Good to know
 - Put one kind of change in each commit. If it needs two types, split it into two commits.
-- The type helps you choose the version number: a fix is a small bump, a feature is a medium bump, and a breaking change is a big bump.
+- The type helps you choose the version number: a fix bumps the patch, a feature bumps the minor, and a breaking change bumps the major number.
 - If the project already writes commits another way, keep that way.
 
 ## Connected to

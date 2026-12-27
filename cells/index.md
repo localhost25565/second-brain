@@ -28,6 +28,7 @@
 - [[functions]]: What a function is and why it matters.
 - [[naming-conventions]]: How to name things in code. Use when writing or reviewing code in any language.
 - [[conventional-commits]]: How to write clear commit messages. Use when saving changes to version control.
+- [[semantic-versioning]]: How to choose the next version number. Use when releasing a new version.
 
 ### flow-control
 - [[if-statement]]: What an if statement is and why it matters.
