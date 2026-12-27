@@ -12,7 +12,8 @@ Naming conventions are rules for how to name things in code. They're like labels
 Most programming languages have their own usual style. The same name can be written as `playerHealth` in one language and `player_health` in another.
 
 - **If it's required, follow it.** Sometimes the language needs names written a certain way for the code to work, or the project or team has a rule.
-- **If it's not required, it's up to you.** You can use your own style. The language's usual style is a good choice, because other people will find your code easier to read.
+- **If the project already exists, keep its style.** Look at how things are named in the code, and name new things the same way, even if you like another style better. Don't rename the old code just to change the style.
+- **If it's a new project and nothing is required, it's up to you.** You can use your own style. The language's usual style is a good choice, because other people will find your code easier to read.
 
 Whichever you pick, try to use the same style in the whole project.
 
