@@ -34,5 +34,5 @@ Most devices have a setting for it. Your app should follow that setting by itsel
 - Every screen works in both modes, including loading, empty, error and offline.
 
 ## Connected to
-- [[reduce-motion]]: the same idea, follow what the person chose on their device
-- [[screen-states]]: check each state in dark mode too
+- [[reduce-motion]]: dark mode and reduce motion both follow what the person chose on their device
+- [[screen-states]]: check every screen state in dark mode too

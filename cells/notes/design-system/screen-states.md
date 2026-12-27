@@ -36,4 +36,4 @@ A screen that shows your orders:
 - Don't show error codes alone, like "Error 500". Most people don't know what they mean.
 
 ## Connected to
-- [[reduce-motion]]: loading animations should follow this setting too
+- [[reduce-motion]]: loading animations should follow the reduce motion setting

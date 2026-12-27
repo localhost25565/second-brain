@@ -45,6 +45,6 @@ if isAlive and keyCount > 0
 - A longer clear name is better than a short confusing one.
 
 ## Connected to
-- [[variables]]: the first thing you name in code
-- [[functions]]: name them as actions
-- [[project-defaults]]: write names in US English
+- [[variables]]: a variable's name is like the label on a box, so make it clear
+- [[functions]]: name functions as actions, like `saveGame`
+- [[project-defaults]]: names in code should be in US English too

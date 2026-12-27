@@ -72,6 +72,7 @@ The owner should understand a note in one quick read.
 
 ## Links
 
+- Next to each link, say clearly why the two notes are connected. The same words show on both notes in the viewer, so use the real names, not "this", "there" or "them".
 - Link only when reading one note would really help with the other. One to three links is normal, and none is fine.
 - Write a link in one note only. The viewer shows it on the other note by itself, so never write backlinks.
 

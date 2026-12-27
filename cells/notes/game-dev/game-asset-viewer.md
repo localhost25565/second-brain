@@ -41,4 +41,4 @@ Highlight anything too big for the game, like a huge texture.
 **Important:** the final build must not have the asset viewer. Remove it the same way as the [[game-debug-controls|debug controls]]. Keep the assets themselves, because the game needs them.
 
 ## Connected to
-- [[game-debug-controls]]: open the asset viewer from a button there
+- [[game-debug-controls]]: add a button in the debug controls that opens the asset viewer
