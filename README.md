@@ -7,7 +7,7 @@ README.md     this file, for me
 AGENTS.md     how an AI should use and add notes
 package.json  the start command for the viewer
 ui/           the graph viewer
-vault/        everything I save
+cells/        everything I save, like brain cells
   index.md    one line per note
   assets/     pictures used in notes
   notes/      one folder per topic, with subfolders if needed
@@ -24,7 +24,7 @@ bun start
 
 Open http://localhost:4321. Click a dot to read the note. Refresh the page after changing a note.
 
-Notes can have images and [Mermaid](https://mermaid.js.org) diagrams. Images go in `vault/assets/`. Diagrams need an internet connection to show in the viewer.
+Notes can have images and [Mermaid](https://mermaid.js.org) diagrams. Images go in `cells/assets/`. Diagrams need an internet connection to show in the viewer.
 
 ## Use it with an AI
 
@@ -38,4 +38,4 @@ To save something new, open the AI in this folder and say:
 
 ## Add a note by hand
 
-Drop a markdown file in `vault/notes/sandbox/`. It doesn't need any special format. Sort it later, or ask an AI to.
+Drop a markdown file in `cells/notes/sandbox/`. It doesn't need any special format. Sort it later, or ask an AI to.

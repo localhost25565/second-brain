@@ -1,9 +1,9 @@
-// Reads the vault and serves the graph page. Run from the main folder: bun start
+// Reads the notes in cells and serves the graph page. Run from the main folder: bun start
 import { Glob } from "bun";
 import { basename, join, resolve, sep } from "node:path";
 
-const vault = join(import.meta.dir, "..", "vault");
-const notesFolder = join(vault, "notes");
+const cells = join(import.meta.dir, "..", "cells");
+const notesFolder = join(cells, "notes");
 const linkPattern = /\[\[([^\]|#]+)[^\]]*\]\](?::[ \t]*(.+))?/g;
 
 function parse(path: string, text: string) {
@@ -27,7 +27,7 @@ function parse(path: string, text: string) {
 
   return {
     id,
-    path: `notes/${path}`, // from the vault, so image links resolve
+    path: `notes/${path}`, // from the cells folder, so image links resolve
     topic: path.includes("/") ? path.split("/")[0] : "other",
     subfolders: path.split("/").slice(1, -1), // folders between the topic and the note
     title: info.title || id,
@@ -50,11 +50,11 @@ async function readNotes() {
   return notes.sort((a, b) => a.id.localeCompare(b.id));
 }
 
-// Images only, and only from inside the vault
+// Images only, and only from inside the cells folder
 async function readImage(pathname: string) {
   let path;
-  try { path = resolve(vault, decodeURIComponent(pathname.slice("/files/".length))); } catch { return null; }
-  if (!path.startsWith(vault + sep) || !/\.(png|jpe?g|gif|webp|avif|svg)$/i.test(path)) return null;
+  try { path = resolve(cells, decodeURIComponent(pathname.slice("/files/".length))); } catch { return null; }
+  if (!path.startsWith(cells + sep) || !/\.(png|jpe?g|gif|webp|avif|svg)$/i.test(path)) return null;
   const file = Bun.file(path);
   return (await file.exists()) ? new Response(file, { headers: { "Content-Security-Policy": "sandbox" } }) : null;
 }

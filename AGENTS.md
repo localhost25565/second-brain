@@ -1,21 +1,21 @@
 # Guide for AI
 
-This folder holds the owner's notes. Treat them as how the owner likes things done.
+This folder holds the owner's notes, in `cells/` (like brain cells). Treat them as how the owner likes things done.
 
 ## Before starting a task
 
-1. Read `vault/index.md`. It has one line per note.
-2. Open only the notes that fit the task. Don't read the whole vault.
+1. Read `cells/index.md`. It has one line per note.
+2. Open only the notes that fit the task. Don't read every note.
 3. Follow what they say. If a note doesn't suit the project, say so before going another way.
-4. To find notes that point to the one you opened, search the vault for `[[its-file-name`.
+4. To find notes that point to the one you opened, search `cells/` for `[[its-file-name`.
 
 ## Saving a note
 
 1. Check the index first. If a note on the same idea exists, update it instead.
-2. Put the file in the topic folder in `vault/notes/` that fits, or `vault/notes/sandbox/` if unsure. Make a new topic folder only when nothing fits.
-   - A topic can have subfolders, like `vault/notes/topic/subtopic/note.md`. Use one when several notes in a topic belong together, or when the owner asks. One level of subfolders is usually enough.
+2. Put the file in the topic folder in `cells/notes/` that fits, or `cells/notes/sandbox/` if unsure. Make a new topic folder only when nothing fits.
+   - A topic can have subfolders, like `cells/notes/topic/subtopic/note.md`. Use one when several notes in a topic belong together, or when the owner asks. One level of subfolders is usually enough.
 3. Keep it to one idea, in short, plain words.
-4. Add its line to `vault/index.md`, under its topic. For a subfolder, put a `### subtopic` header under the topic.
+4. Add its line to `cells/index.md`, under its topic. For a subfolder, put a `### subtopic` header under the topic.
 
 Use this format:
 
@@ -33,7 +33,7 @@ summary: What the note is about, in one short sentence.
 - [[other-note]]: why the two are connected
 ```
 
-- Name the file in lowercase with dashes, like `game-debug-controls.md`. Every file name must be unique across the vault.
+- Name the file in lowercase with dashes, like `game-debug-controls.md`. Every file name must be unique across `cells/`.
 - `last-edited` is the day the note was last changed. Set it to today whenever you change a note. If it is over a year old, check that tools and versions the note mentions are still current.
 - Don't invent the owner's experiences or opinions.
 
@@ -41,8 +41,8 @@ summary: What the note is about, in one short sentence.
 
 When a note changes, update everything connected to it too, so nothing is left out of date.
 
-1. **Its line in `vault/index.md`:** keep it the same as the note's summary.
-2. **Notes that link to it:** search the vault for `[[its-file-name`, and fix anything that is no longer true.
+1. **Its line in `cells/index.md`:** keep it the same as the note's summary.
+2. **Notes that link to it:** search `cells/` for `[[its-file-name`, and fix anything that is no longer true.
 3. **Notes it links to:** check that they still agree with it.
 4. **Renamed something?** Search the whole folder for the old name, including this guide and `README.md`, and change it everywhere.
 
@@ -59,13 +59,13 @@ The owner should understand a note in one quick read.
 - **Length:** only the sections the note needs. For a basic topic, what it is, an example and why it matters are usually enough. For a how-to, keep only the main steps and put advanced options in one short "extras" line. When you simplify a note, use easier words before you remove information.
 - **Language:** don't tie a general topic to one programming language.
 
-`vault/notes/programming/variables.md` is a good example to copy.
+`cells/notes/programming/variables.md` is a good example to copy.
 
 ## Images and diagrams
 
 - Add one only when it explains something better than words.
 - For a flow, a structure or a simple chart, write a Mermaid diagram in a ` ```mermaid ` code block. It is text, so any AI can read it too.
-- Put image files in `vault/assets/` and link them from the note: `![What the image shows](../../assets/file-name.png)`. From a subfolder, use `../../../assets/`. Describe the image well, because some AIs only see that text.
+- Put image files in `cells/assets/` and link them from the note: `![What the image shows](../../assets/file-name.png)`. From a subfolder, use `../../../assets/`. Describe the image well, because some AIs only see that text.
 
 ## Links
 
@@ -78,4 +78,4 @@ Don't change anything in `ui/` unless the owner asks for it.
 
 ## When the index gets long
 
-Past about 100 notes, give each topic folder its own `index.md`, and make `vault/index.md` a list of topics.
+Past about 100 notes, give each topic folder its own `index.md`, and make `cells/index.md` a list of topics.
