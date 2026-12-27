@@ -18,6 +18,17 @@ People read quickly and often just scan. If the words are confusing, they stop, 
 4. **Use the same word for the same thing.** Don't say "cart" on one screen and "bag" on another.
 5. **Match the moment.** Be friendly when something goes well, and calm and direct when something goes wrong.
 
+## Write clear main buttons
+The main button on a screen is often called a CTA, or call to action. It's the one thing you want people to do next. Tell them what they will get or what will happen, so they don't have to stop and wonder.
+
+- **Say the result:** "Create account", not "Submit"
+- **Say what they get:** "Download the report", not "Continue"
+- **Show the cost or the catch:** "Pay $20", not "Confirm"
+- **Say what is next:** "Review order", not "Next", if they won't pay yet
+- **Keep the promise:** what happens after the tap must match the label.
+
+Try to have only one main button on each screen. If everything stands out, nothing does.
+
 ## Example
 - **Button:** "Add to cart", not "Cart"
 - **Button:** "Save changes", not "OK"
