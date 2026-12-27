@@ -20,11 +20,21 @@ Tell me what you want to change, why, and what could go wrong. Then wait for my 
 For small changes, like fixing a typo or a small bug I asked about, just do it.
 
 ## Parallel sessions
-Don't run parallel sessions unless I ask for it. A parallel session is when more than one AI session or helper agent works at the same time.
+Don't run parallel sessions unless I ask for it. A parallel session is when more than one AI session or helper agent works at the same time. If you think it would really help, ask me first.
 
-Work in one session, and do one task after another.
+The setup below is fine, because only one works at a time.
 
-If you think parallel sessions would really help, ask me first.
+## Implementer and reviewer
+1. **The implementer is the main session.** It writes the code, and doesn't review its own work.
+2. **When it's done, it starts one reviewer** in a separate session. Give the reviewer only the task and the changes, not the reasons behind them, so it looks with fresh eyes.
+3. **The reviewer only reports.** It looks for bugs and reasons the code won't work. It never changes anything.
+4. **The implementer fixes what was found,** then the reviewer checks one more time. If it's still not right, stop and ask me.
+
+## Which model to use
+Always use the latest version of each.
+
+- **Implementing and reviewing:** the strongest model. With Claude, that's Opus or higher.
+- **Searching and finding files:** a lighter model, but not the cheapest. With Claude, that's Sonnet. It only finds where things are. The implementer reads the important files itself.
 
 ## Commits made by an AI
 - **New project (started empty):** commit under my name only. Don't show that an AI made it: no AI name as the author, no "Co-authored-by" line for an AI, and no "made with AI" text.
