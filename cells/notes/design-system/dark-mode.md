@@ -13,25 +13,24 @@ Most devices have a setting for it. Your app should follow that setting by itsel
 ## Why it's important
 - It's more comfortable in a dark place.
 - Many people keep it on all the time, and a bright white app feels broken to them.
-- It can save battery on some screens.
 
 ## How to do it
-1. **Follow the device setting.** If you also add a switch in the app, include a "Same as device" option and make it the default.
-2. **Use dark gray, not pure black.** Bright text on pure black can look blurry and tire the eyes.
-3. **Use soft white for text, not pure white.** It's easier to read for a long time.
-4. **Use softer colors.** Strong colors that look good on white can be hard to read on dark gray, so pick a lighter, less strong version.
-5. **Make things on top a bit lighter.** Shadows are hard to see in the dark, so use a lighter gray for cards and pop-ups.
-6. **Name colors by their job.** Use names like `background`, `text` and `link`. Then you only change the values for dark mode, not every screen.
+1. **Follow the device setting.** Avoid adding a separate dark mode switch in the app. It's one more thing to set, and the app can look broken if it doesn't match the device.
+2. **Use a dark background with brighter text and icons.** Don't just flip every color. Some need their own dark version.
+3. **Make things on top a bit lighter.** The background is the darkest, and cards and pop-ups are a lighter gray, so they look closer.
+4. **Name colors by their job.** Use names like `background`, `text` and `link`. Then you only change the values for dark mode, not every screen.
+5. **Darken white images a little.** A picture with a white background can glow on a dark screen.
 
 ## Example
-- **background:** white `#FFFFFF` in light mode, dark gray `#121212` in dark mode
-- **card:** white `#FFFFFF` in light mode, lighter gray `#1E1E1E` in dark mode
-- **text:** dark gray `#222222` in light mode, soft white `#E0E0E0` in dark mode
+- **background:** white `#FFFFFF` in light mode, black `#000000` in dark mode
+- **card:** white `#FFFFFF` in light mode, dark gray `#1C1C1E` in dark mode
+- **text:** black `#000000` in light mode, white `#FFFFFF` in dark mode
 - **link:** blue `#0B5FCC` in light mode, light blue `#7CC4FF` in dark mode
 
 ## Check before you finish
-- Text is easy to read in both modes. The contrast (the difference between the text and the background) should be at least 4.5 to 1.
-- Logos, icons and images still show up on a dark background.
+- Text is easy to read in both modes. The contrast (the difference between the text and the background) should be at least 4.5 to 1. Aim for 7 to 1, most of all for small text.
+- Logos, icons and images show up in both modes. If one doesn't, make a separate version for dark mode.
+- The app still looks right if the mode changes while it's open.
 - Every screen works in both modes, including loading, empty, error and offline.
 
 ## Connected to
