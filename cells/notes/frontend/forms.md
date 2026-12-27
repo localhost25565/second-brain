@@ -18,7 +18,7 @@ Typing takes effort, and a confusing form makes people give up. A good form help
 4. **Fill in a good default,** like the person's country. Never do this for passwords.
 5. **Show the right keyboard,** like numbers for a phone number.
 6. **Hide passwords** while people type them.
-7. **Check each answer early.** Show the problem right away, not after they send the whole form.
+7. **Show mistakes right away,** next to the field, not after they send the whole form.
 
 ## Keep the active field in view
 The active field is the one the person is typing in. Nothing should hide it.
@@ -27,12 +27,6 @@ The active field is the one the person is typing in. Nothing should hide it.
 - **In a long form:** when the person goes to the next field, scroll to it by itself.
 - **When there's a mistake:** after they send the form, go to the first field that needs fixing.
 - **Fixed bars and pop-ups:** make sure a bar at the top or bottom, or a list of suggestions, doesn't cover the field.
-
-## How to show a mistake
-Put the message next to the field, and say how to fix it.
-
-- **Not clear:** "Invalid password"
-- **Clear:** "Use at least 8 characters"
 
 ## Example
 A sign-up form:
@@ -47,7 +41,6 @@ Country     [ Your country  v ]
 ```
 
 ## Good to know
-- Check an email when the person moves to the next field, not on every letter.
 - Make it clear which fields are required. You can keep the button off until they are filled in.
 - Let people paste, most of all for passwords and codes.
 - Stack the fields from top to bottom, in an order that makes sense.

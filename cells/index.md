@@ -16,6 +16,7 @@
 ## frontend
 - [[responsive-layout]]: How to make a screen fit any size, from phone to desktop. Use when building or changing any screen.
 - [[forms]]: How to make a form that is quick and easy to fill in. Use when a screen asks people to type or choose something.
+- [[form-errors]]: Show form mistakes right away, next to the field. Use when building or checking any form.
 
 ## game-dev
 - [[game-debug-controls]]: Controls that change the game while it runs, so it's easy to test. Use when building, testing or publishing a game.

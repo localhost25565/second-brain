@@ -33,4 +33,4 @@ People read quickly and often just scan. If the words are confusing, they stop, 
 - Read it out loud. If it sounds strange, change it.
 
 ## Connected to
-- [[forms]]: the labels and error messages in forms should follow UI writing
+- [[forms]]: the labels and hints in forms should follow UI writing
