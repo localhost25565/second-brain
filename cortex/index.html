@@ -79,17 +79,26 @@ function markdown(text) {
   return text.split(/(```[\s\S]*?```)/).map((part) => {
     if (part.startsWith("```mermaid")) return `<div class="diagram"><pre><code>${esc(part.replace(/^```.*\n/, "").replace(/\n?```$/, ""))}</code></pre></div>`
     if (part.startsWith("```")) return `<pre><code>${esc(part.replace(/^```.*\n/, "").replace(/\n?```$/, ""))}</code></pre>`
-    let html = "", list = "", para = []
+    let html = "", para = []
+    const lists = [] // open lists, from the outside in
     const flush = () => { if (para.length) html += `<p>${inline(para.join(" "))}</p>`; para = [] }
-    const setList = (tag) => { if (tag !== list) html += (list && `</${list}>`) + (tag && `<${tag}>`); list = tag }
+    const closeLists = (indent) => { while (lists.length && lists.at(-1).indent > indent) html += `</li></${lists.pop().tag}>` }
     for (const line of part.split("\n")) {
-      const head = line.match(/^(#{1,4}) (.+)/), item = line.match(/^\s*(?:[-*]|(\d+)\.) (.+)/)
+      const head = line.match(/^(#{1,4}) (.+)/), item = line.match(/^(\s*)(?:[-*]|(\d+)\.) (.+)/)
       if (head || item || !line.trim()) flush()
-      if (head) { setList(""); const h = head[1].length > 2 ? "h3" : "h2"; html += `<${h}>${inline(head[2])}</${h}>` }
-      else if (item) { setList(item[1] ? "ol" : "ul"); html += `<li>${inline(item[2])}</li>` }
-      else if (line.trim()) { setList(""); para.push(line.trim()) }
+      if (head) { closeLists(-1); const h = head[1].length > 2 ? "h3" : "h2"; html += `<${h}>${inline(head[2])}</${h}>` }
+      else if (item) {
+        const indent = item[1].length, tag = item[2] ? "ol" : "ul"
+        closeLists(indent)
+        if (lists.at(-1)?.indent === indent && lists.at(-1).tag !== tag) closeLists(indent - 1)
+        if (lists.at(-1)?.indent === indent) html += "</li>"
+        else { lists.push({ tag, indent }); html += tag === "ol" ? `<ol start="${item[2]}">` : "<ul>" }
+        html += `<li>${inline(item[3])}`
+      }
+      else if (line.trim() && lists.length && /^\s/.test(line)) html += " " + inline(line.trim()) // the rest of a list item
+      else if (line.trim()) { closeLists(-1); para.push(line.trim()) }
     }
-    flush(); setList("")
+    flush(); closeLists(-1)
     return html
   }).join("")
 }
