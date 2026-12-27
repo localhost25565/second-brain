@@ -58,7 +58,7 @@ The owner should understand a note in one quick read.
 - **Words:** short sentences and everyday words. Explain a technical term the first time it appears.
 - **Example:** give one small, familiar example. A comparison to real life helps, but say what the thing really is first, then what it is like: "A variable is a name that holds a value. It's like a box with a label on it."
 - **Length:** only the sections the note needs. For a basic topic, what it is, an example and why it matters are usually enough. For a how-to, keep only the main steps and put advanced options in one short "extras" line. When you simplify a note, use easier words before you remove information.
-- **Language:** don't tie a general topic to one programming language.
+- **Keep it general:** a note should work for any project: web, iOS, Android, Windows or games. Don't add sections or code for one platform, tool or programming language unless the owner asks for it. When you use a note in a project, look up how that platform does it.
 
 `cells/notes/programming/variables.md` is a good example to copy.
 
