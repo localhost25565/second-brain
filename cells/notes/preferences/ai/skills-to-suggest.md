@@ -24,7 +24,10 @@ A skill is a set of instructions that an AI tool can load. If a skill fits the p
   - **building-components,** made by Vercel. It helps an AI make components that are easy to reuse and that everyone can use.
 - **Many apps or packages in one repository (a monorepo), using Turborepo:**
   - **turborepo,** made by Vercel. It helps an AI set up the project and build only what changed.
+- **Writing for people to read, like a README, website text or a blog post:**
+  - **humanizer,** made by blader. It rewrites text that sounds like AI, so it reads more like me. Tell it to use only the facts I gave. For short app text, like buttons and messages, follow the UI writing note instead.
 
 ## Connected to
 - [[built-in-web-features]]: the Modern Web Guidance skill helps an AI find built-in web features
 - [[release-checklist]]: before using the deploy-to-vercel skill to publish, follow the release checklist
+- [[ui-writing]]: use it for short app text, and the humanizer skill for longer writing
