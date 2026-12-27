@@ -20,6 +20,14 @@ Typing takes effort, and a confusing form makes people give up. A good form help
 6. **Hide passwords** while people type them.
 7. **Check each answer early.** Show the problem right away, not after they send the whole form.
 
+## Keep the active field in view
+The active field is the one the person is typing in. Nothing should hide it.
+
+- **When the keyboard opens:** on a phone, it can cover the lower half of the screen. Move the field above it, with its label and any error message. If the form has a button right below, keep that visible too.
+- **In a long form:** when the person goes to the next field, scroll to it by itself.
+- **When there's a mistake:** after they send the form, go to the first field that needs fixing.
+- **Fixed bars and pop-ups:** make sure a bar at the top or bottom, or a list of suggestions, doesn't cover the field.
+
 ## How to show a mistake
 Put the message next to the field, and say how to fix it.
 
