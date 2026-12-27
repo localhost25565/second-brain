@@ -55,7 +55,7 @@ Change only what the update affects. If two notes disagree and it isn't clear wh
 
 Each time you add or change a note, look at the notes around it too:
 
-- **Split** a note when it covers two ideas, or gets too long for one quick read (about 400 words). Give each idea its own note and connect them.
+- **Split** a note when it covers two ideas, or gets too long for one quick read (more than about 500 words). Give each idea its own note and connect them.
 - **Combine** notes when they say mostly the same thing. Keep one, move the useful parts into it, and remove the other.
 - **Move** a tip to the note where it fits best, and link to it. Say each thing in one place only.
 - **Group** notes in a subfolder when three or more in a topic belong together.
