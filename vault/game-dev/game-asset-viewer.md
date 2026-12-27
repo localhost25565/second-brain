@@ -2,7 +2,7 @@
 title: Every game needs an asset viewer
 tags: [testing, tools, art]
 last-edited: 2026-12-27
-summary: A screen for looking at every model, animation, sprite and sound on its own, with its file info. Use when a game has art or audio to check.
+summary: A screen for looking at every model, animation, sprite and sound on its own, with its file info, removed from the final build. Use when a game has art or audio to check, or is about to be published.
 ---
 
 ## The idea
@@ -50,11 +50,17 @@ Add a button to copy the file path. Highlight anything over the limits set for t
 3. Start with the list, the view, the loop button, and the name and path. Add the rest when needed.
 4. If an asset fails to load, show its name and the error, not a blank screen.
 
+## Remove it before publishing
+**Important:** the final build must not contain the asset viewer. Take it out the same way as the debug controls: see "Remove them before publishing" in [[game-debug-controls]].
+
+Remove only the viewer and anything made just for it, like test backgrounds. The game still needs its own assets.
+
 ## Done when
 - Every asset in the game can be found and viewed
 - Every animation can be played and looped
 - Each asset shows its name, path, size and main numbers
 - A new asset appears without changing the viewer
+- The final build has no asset viewer in it
 
 ## Connected to
-- [[game-debug-controls]]: open the viewer from a button in the debug controls
+- [[game-debug-controls]]: open the viewer from a button there, and remove both before publishing
