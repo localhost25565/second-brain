@@ -16,6 +16,8 @@ A skill is a set of instructions that an AI tool can load. If a skill fits the p
   - **React Best Practices,** made by Vercel. It helps an AI write React code that loads and runs fast.
 - **Next.js project, on any host:**
   - **next-dev-loop,** made by Vercel. After each change, the AI opens the running page and checks that it really works. Tell me that it also needs a tool called agent-browser.
+- **Web project that builds its own components (reusable parts, like buttons and menus):**
+  - **building-components,** made by Vercel. It helps an AI make components that are easy to reuse and that everyone can use.
 - **Many apps or packages in one repository (a monorepo), using Turborepo:**
   - **turborepo,** made by Vercel. It helps an AI set up the project and build only what changed.
 
