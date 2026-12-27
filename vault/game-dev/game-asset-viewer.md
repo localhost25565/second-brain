@@ -2,7 +2,7 @@
 title: Every game needs an asset viewer
 tags: [testing, tools, art]
 last-edited: 2026-12-27
-summary: A screen for looking at every model, animation, sprite and sound on its own. Use when a game has art or audio to check.
+summary: A screen for looking at every model, animation, sprite and sound on its own, with its file info. Use when a game has art or audio to check.
 ---
 
 ## The idea
@@ -18,9 +18,11 @@ Always call it the **asset viewer**, in every project: in the menu, the code and
 - Play buttons for sounds and effects
 
 **For 3D**
-- Turn, zoom and move around the model
-- Pick an animation, then play, pause, loop and change speed
-- Wireframe, skeleton and hitbox on or off
+- Turn, zoom and move around the model, with a button to reset the view
+- Pick an animation, then play, pause, loop, change speed and drag along its timeline
+- Turn these on or off: wireframe, skeleton, hitbox, bounding box, normals (which way each face points)
+- See each texture on its own, and how it wraps on the model (UVs)
+- Switch between detail levels (LODs), if the game uses them
 - Light direction and brightness
 - Something of known size beside it, to check scale
 
@@ -31,15 +33,27 @@ Always call it the **asset viewer**, in every project: in the menu, the code and
 - Show the hitbox and the anchor point
 - Tile an image, to check that its edges line up
 
+## Asset info to show
+Keep this in a panel beside the asset. Show only what applies.
+
+- **Every asset:** name, file path, type, file size
+- **3D model:** triangles, vertices, size in game units, materials, textures with their sizes, bones, detail levels
+- **Animation:** name, length, frame rate, whether it loops
+- **Image or sprite:** width and height, frame count, frame size, transparent or not
+- **Sound:** length, sample rate, mono or stereo
+
+Add a button to copy the file path. Highlight anything over the limits set for the project, like too many triangles or a huge texture.
+
 ## How to build it
 1. Load assets with the same code the game uses. Otherwise something can look right here and wrong in the game.
 2. Fill the list from the game's own asset list or folder, so new assets show up by themselves.
-3. Start with the list, the view and the loop button. Add the rest when needed.
+3. Start with the list, the view, the loop button, and the name and path. Add the rest when needed.
 4. If an asset fails to load, show its name and the error, not a blank screen.
 
 ## Done when
 - Every asset in the game can be found and viewed
 - Every animation can be played and looped
+- Each asset shows its name, path, size and main numbers
 - A new asset appears without changing the viewer
 
 ## Connected to
