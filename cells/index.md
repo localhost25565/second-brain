@@ -11,6 +11,7 @@
 - [[dont-trick-people]]: Design tricks to never use, and what to do instead. Use when designing anything that asks people to pay, sign up, agree or cancel.
 - [[gestures]]: How to make swiping, dragging and other touch movements feel natural. Use when people can drag, swipe or hold something.
 - [[give-a-design-its-own-look]]: How to make a design that fits its subject and doesn't look like every other one. Use when designing a new page, app or game screen.
+- [[how-people-think]]: Simple facts about how people read, remember and choose, so an app feels easy. Use when designing a screen or a set of steps.
 - [[less-is-more]]: Show only what people need now, in sections that are easy to scan. Use when a screen has a lot of content or options.
 - [[screen-states]]: Every screen that shows data needs a loading, empty, error and offline state. Use when designing or building any screen.
 - [[test-with-difficult-content]]: Try a screen with long, short, missing and huge content. Use before saying any screen is finished.
