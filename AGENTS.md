@@ -54,6 +54,7 @@ The owner should understand a note in one quick read.
 
 - **Summary:** one short sentence, like "What a variable is and why it matters." Don't describe how the note explains it. Add "Use when..." only to a how-to note that an AI should follow during a task.
 - **Headers:** say exactly what the section holds, like "What is a variable?" or "Why it's important". Avoid vague ones like "The idea" or "Overview".
+- **English:** write in US English, like "color", "center" and "organize".
 - **Words:** short sentences and everyday words. Explain a technical term the first time it appears.
 - **Example:** give one small, familiar example. A comparison to real life helps, but say what the thing really is first, then what it is like: "A variable is a name that holds a value. It's like a box with a label on it."
 - **Length:** only the sections the note needs. For a basic topic, what it is, an example and why it matters are usually enough. For a how-to, keep only the main steps and put advanced options in one short "extras" line. When you simplify a note, use easier words before you remove information.
