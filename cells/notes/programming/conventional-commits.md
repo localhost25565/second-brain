@@ -35,6 +35,8 @@ These are common too:
 - **refactor:** the code is cleaner, but works the same
 - **perf:** the code is faster
 - **test:** tests were added or fixed
+- **build:** how the project is built changed, or the packages it uses
+- **ci:** the automatic checks changed, like tests that run by themselves after each change. CI is short for continuous integration.
 - **chore:** small upkeep work
 
 ## Breaking changes
