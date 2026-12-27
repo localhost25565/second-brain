@@ -3,6 +3,7 @@
 ## checklists
 - [[project-checklist]]: What to do before writing code for a new project. Use when starting any project.
 - [[release-checklist]]: What to do before publishing. Use when a project is about to be released or updated.
+- [[update-checklist]]: How to keep a project's libraries and tools up to date. Use when updating a project or coming back to an old one.
 
 ## design-system
 - [[dark-mode]]: How to make a dark version of an app that is easy to read. Use when choosing colors or building any screen.

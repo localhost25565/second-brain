@@ -30,7 +30,7 @@ Built-in features are things HTML, CSS and JavaScript can already do in the brow
 
 ## Good to know
 - Check the status each time. A feature that wasn't ready last year may be ready now.
-- If a project already uses a library for something, keep using it. Don't replace it without asking.
+- If a project already uses a library for something, keep using it for now. When you update the project, check if a built-in feature can replace it, and ask before you do.
 
 ## Connected to
 - [[preferred-tools]]: on a website, check for a built-in web feature before adding any library, even one from preferred tools
