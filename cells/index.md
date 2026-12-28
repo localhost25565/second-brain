@@ -20,6 +20,7 @@
 - [[tables]]: How to make a table that is easy to read and compare. Use when showing data in rows and columns.
 - [[ui-writing]]: How to write clear and friendly text for an app. Use when writing buttons, labels, messages or any text people see.
 - [[undo-and-confirm]]: Protect people from losing something by mistake. Use when an action deletes, replaces or sends something.
+- [[when-to-use-icons]]: When an icon helps, when it needs a word, and when to leave it out. Use when adding icons to a button, menu, list or any screen.
 
 ### animation
 - [[app-animations]]: When to animate something in an app or website, and how to make it feel quick. Use before adding or changing any animation.
